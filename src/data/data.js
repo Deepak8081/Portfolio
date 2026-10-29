@@ -386,7 +386,7 @@ export const projects = [
       "Lucide React",
     ],
     github: "https://github.com/Deepak8081/veda-library",
-    webapp: "https://veda-library-five.vercel.app/library",
+    webapp: "https://library.vedastructure.com/",
   },
   {
     id: 3,

@@ -5,7 +5,7 @@ export default function SectionHeading({ eyebrow, title, subtitle }) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.1, margin: "-50px" }}
       transition={{ duration: 0.5 }}
       className="mb-12 md:mb-16 relative"
     >

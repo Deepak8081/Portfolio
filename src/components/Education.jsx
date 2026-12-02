@@ -22,18 +22,18 @@ export default function Education() {
               key={ed.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.1, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="rounded-2xl glass-card card-top-accent shine-hover p-6 flex flex-col justify-between border border-line bg-surface/80 hover:border-signal/50 transition-all group"
+              className="rounded-2xl glass-card card-top-accent shine-hover p-6 flex flex-col justify-between bg-neutral-900/60 backdrop-blur-md border border-white/10 hover:border-signal/50 transition-all group"
             >
               <div>
                 {/* Header Date & Icon */}
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-line/60">
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                     <FiCalendar className="w-3.5 h-3.5 text-signal" />
                     {ed.date}
                   </span>
-                  <span className="w-7 h-7 rounded-lg bg-surface2 border border-line text-signal flex items-center justify-center group-hover:border-signal/50 group-hover:bg-surfaceElevated transition-all shadow-inner">
+                  <span className="w-7 h-7 rounded-lg bg-surface2 border border-white/10 text-signal flex items-center justify-center group-hover:border-signal/50 group-hover:bg-surfaceElevated transition-all shadow-inner">
                     <FiBookOpen className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -49,13 +49,13 @@ export default function Education() {
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-line/60 flex items-center justify-between font-mono text-xs">
+              <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs">
                 <span className="text-slate-400 text-[11px] uppercase tracking-wider">
-                  Result / CGPA
+                  {ed.badgeLabel}
                 </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-amber bg-amber/10 border border-amber/30 px-3 py-1 rounded-full shadow-sm">
+                <span className="inline-flex items-center gap-1 font-semibold text-emerald bg-emerald/10 border border-emerald/30 px-3 py-1 rounded-full shadow-sm">
                   <FiAward className="w-3.5 h-3.5" />
-                  {ed.grade}
+                  {ed.badge}
                 </span>
               </div>
             </motion.div>

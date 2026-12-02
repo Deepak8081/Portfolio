@@ -87,7 +87,7 @@ function EngineeringCockpit() {
   const [isDeploying, setIsDeploying] = useState(false);
   const [deployStep, setDeployStep] = useState(4); // 0..4, 4 = all done
   const [terminalOutput, setTerminalOutput] = useState([
-    { cmd: "whoami", res: "Deepak — Full Stack & DevOps Engineer @ MOYO (Core Platforms & Operations CRM)" },
+    { cmd: "whoami", res: "Deepak — Full Stack Developer @ MOYO (Core Platforms & Operations CRM)" },
     { cmd: "stack --summary", res: "React, Next.js, NestJS, PostgreSQL, Docker, AWS, Redis" },
   ]);
   const [inputVal, setInputVal] = useState("");
@@ -124,7 +124,7 @@ function EngineeringCockpit() {
     if (trimmed === "help") {
       res = "Available commands: whoami, stack, moyo, contact, clear";
     } else if (trimmed === "whoami") {
-      res = "Deepak — Full Stack & DevOps Engineer based in Noida, IN.";
+      res = "Deepak — Full Stack Developer based in Noida, IN.";
     } else if (trimmed.includes("stack")) {
       res = "Frontend: React, Next.js | Backend: NestJS, Express | DB: PostgreSQL, Mongo | Cloud: AWS, Docker";
     } else if (trimmed.includes("moyo")) {
@@ -146,22 +146,22 @@ function EngineeringCockpit() {
   return (
     <div className="relative w-full max-w-lg mx-auto">
       {/* Outer ambient glow */}
-      <div className="absolute -inset-1 bg-gradient-to-r from-signal/20 via-violet/20 to-signal/10 rounded-2xl blur-xl opacity-60 -z-10 animate-pulseDot" />
+      <div className="absolute -inset-1 bg-gradient-to-r from-signal/20 via-emerald/15 to-signal/10 rounded-2xl blur-xl opacity-60 -z-10 animate-pulseDot" />
 
       {/* Main Cockpit Frame */}
-      <div className="rounded-2xl border border-lineLight/70 bg-surface/85 backdrop-blur-xl shadow-2xl shadow-black/80 overflow-hidden font-mono text-xs">
+      <div className="rounded-2xl border border-white/10 bg-neutral-900/60 backdrop-blur-xl shadow-2xl shadow-black/80 overflow-hidden font-mono text-xs">
         {/* Header Tabs Bar */}
-        <div className="flex items-center justify-between px-4 py-3 bg-surface2/90 border-b border-line">
-          <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-[#F0605C]/80" />
-            <span className="w-3 h-3 rounded-full bg-[#F0BB4D]/80" />
-            <span className="w-3 h-3 rounded-full bg-[#45D9C9]/80" />
-            <span className="ml-2 font-mono text-[11px] text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-3 bg-surface2/90 border-b border-white/10">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-3 h-3 rounded-full bg-[#F0605C]/80 shrink-0" />
+            <span className="w-3 h-3 rounded-full bg-[#F0BB4D]/80 shrink-0" />
+            <span className="w-3 h-3 rounded-full bg-[#10B981]/80 shrink-0" />
+            <span className="ml-1 sm:ml-2 font-mono text-[11px] text-muted truncate">
               moyo-cluster-prod.yaml
             </span>
           </div>
 
-          <div className="flex items-center gap-1 bg-surface p-1 rounded-lg border border-line">
+          <div className="flex items-center gap-1 bg-surface p-1 rounded-lg border border-white/10 shrink-0">
             <button
               onClick={() => setActiveTab("pipeline")}
               className={`px-2.5 py-1 rounded text-[11px] transition-colors flex items-center gap-1.5 ${
@@ -188,7 +188,7 @@ function EngineeringCockpit() {
         </div>
 
         {/* Live Cluster Status Banner */}
-        <div className="px-4 py-2 bg-base/60 border-b border-line/60 flex items-center justify-between text-[11px] text-muted">
+        <div className="px-3 sm:px-4 py-2 bg-base/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-signal animate-pulseDot" />
             <span className="text-ink font-medium">AWS ap-south-1</span>
@@ -203,8 +203,8 @@ function EngineeringCockpit() {
 
         {/* Tab 1: Pipeline Simulator */}
         {activeTab === "pipeline" && (
-          <div className="p-5 space-y-4">
-            <div className="flex items-center justify-between mb-2">
+          <div className="p-4 sm:p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span className="text-[11px] uppercase tracking-widest text-muted">
                 Deployment Flow: Main Branch
               </span>
@@ -218,7 +218,7 @@ function EngineeringCockpit() {
               </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {pipelineStages.map((st, i) => {
                 const isPassed = deployStep >= i;
                 const isCurrent = deployStep === i && isDeploying;
@@ -226,35 +226,35 @@ function EngineeringCockpit() {
                 return (
                   <div
                     key={st.name}
-                    className={`flex items-center justify-between p-2.5 rounded-xl border transition-all ${
+                    className={`flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 p-2.5 rounded-xl border transition-all ${
                       isCurrent
                         ? "border-signal bg-signal/10 shadow-glow"
                         : isPassed
-                        ? "border-line bg-surface2/50"
-                        : "border-line/40 opacity-40"
+                        ? "border-white/10 bg-surface2/50"
+                        : "border-white/5 opacity-40"
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-6 h-6 rounded-full flex items-center justify-center bg-base border border-line">
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                      <div className="w-6 h-6 rounded-full flex items-center justify-center bg-base border border-white/10 shrink-0">
                         {isPassed ? (
                           <FiCheck className="w-3.5 h-3.5 text-signal" />
                         ) : (
                           <span className="w-2 h-2 rounded-full bg-muted" />
                         )}
                       </div>
-                      <div>
-                        <div className="flex items-center gap-2">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                           <span className="text-ink font-medium tracking-wide">
                             {st.name}
                           </span>
-                          <span className="text-[10px] text-muted font-mono">
+                          <span className="text-[10px] text-muted font-mono break-all sm:break-normal">
                             {st.cmd}
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="text-right">
+                    <div className="text-right shrink-0">
                       <span
                         className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
                           isPassed
@@ -271,20 +271,20 @@ function EngineeringCockpit() {
             </div>
 
             {/* Microservice Tech Badges */}
-            <div className="pt-2 border-t border-line/60 flex items-center justify-between text-muted text-[11px]">
-              <span>Architecture:</span>
-              <div className="flex items-center gap-2 text-ink">
-                <span className="inline-flex items-center gap-1 bg-surface2 px-2 py-0.5 rounded border border-line">
-                  <SiNestjs className="w-3 h-3 text-[#E0234E]" /> NestJS
+            <div className="pt-3 border-t border-white/10 space-y-2 text-muted text-[11px]">
+              <span className="block">Architecture:</span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-ink">
+                <span className="inline-flex items-center justify-center gap-1.5 bg-surface2 px-2 py-1.5 rounded-lg border border-white/10">
+                  <SiNestjs className="w-3 h-3 text-signal" /> NestJS
                 </span>
-                <span className="inline-flex items-center gap-1 bg-surface2 px-2 py-0.5 rounded border border-line">
-                  <SiPostgresql className="w-3 h-3 text-[#336791]" /> PostgreSQL
+                <span className="inline-flex items-center justify-center gap-1.5 bg-surface2 px-2 py-1.5 rounded-lg border border-white/10">
+                  <SiPostgresql className="w-3 h-3 text-signal" /> PostgreSQL
                 </span>
-                <span className="inline-flex items-center gap-1 bg-surface2 px-2 py-0.5 rounded border border-line">
-                  <SiDocker className="w-3 h-3 text-[#2496ED]" /> Docker
+                <span className="inline-flex items-center justify-center gap-1.5 bg-surface2 px-2 py-1.5 rounded-lg border border-white/10">
+                  <SiDocker className="w-3 h-3 text-emerald" /> Docker
                 </span>
-                <span className="inline-flex items-center gap-1 bg-surface2 px-2 py-0.5 rounded border border-line">
-                  <FaAws className="w-3.5 h-3.5 text-[#FF9900]" /> AWS
+                <span className="inline-flex items-center justify-center gap-1.5 bg-surface2 px-2 py-1.5 rounded-lg border border-white/10">
+                  <FaAws className="w-3.5 h-3.5 text-emerald" /> AWS
                 </span>
               </div>
             </div>
@@ -378,10 +378,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-signal border border-signal/30 bg-signal/5 px-3.5 py-1.5 rounded-full mb-6 shimmer-badge shadow-sm"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-signal border border-signal/30 bg-signal/5 px-3.5 py-1.5 rounded-full mb-6 shimmer-badge shadow-sm max-w-full"
           >
-            <span className="w-2 h-2 rounded-full bg-signal animate-pulseDot" />
-            <span>Available for Full Stack &amp; DevOps Roles</span>
+            <span className="w-2 h-2 rounded-full bg-signal animate-pulseDot shrink-0" />
+            <span className="truncate">Available for Full Stack Developer Roles</span>
           </motion.div>
 
           {/* Heading */}
@@ -389,22 +389,25 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight"
+            className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] break-words"
           >
             Hi, I'm{" "}
             <span className="text-gradient-electric font-extrabold">Deepak</span>
+            <span className="block text-2xl sm:text-4xl lg:text-5xl text-slate-100 mt-1.5 font-bold break-words">
+              Full Stack Developer
+            </span>
           </motion.h1>
 
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="text-base sm:text-lg md:text-xl text-slate-200 font-medium mt-2 font-display tracking-tight flex items-center gap-2 flex-wrap"
+            className="text-base sm:text-lg md:text-xl text-slate-200 font-medium mt-3 font-display tracking-tight flex items-center gap-2 flex-wrap"
           >
             <span>Building</span>
             <span className="text-gradient-cyan font-bold">Scalable Systems</span>
             <span className="text-slate-400">&amp;</span>
-            <span className="text-gradient-blue font-bold">Automated Cloud Pipelines</span>
+            <span className="text-gradient-emerald font-bold">Automated Cloud Pipelines</span>
           </motion.h2>
 
           {/* Dynamic Typed Role Bar */}
@@ -446,7 +449,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-slate-300 mt-5 max-w-xl text-base leading-relaxed"
           >
-            Full Stack &amp; DevOps Engineer with{" "}
+            Full Stack Developer with{" "}
             <span className="text-white font-semibold underline decoration-cyan-400/50 decoration-2 underline-offset-4">
               1.5+ years of production experience
             </span>{" "}
@@ -459,7 +462,7 @@ export default function Hero() {
             <span className="highlight-keyword">170+ live services</span>, custom{" "}
             <span className="text-cyan-300 font-medium">Operations Admin Panel &amp; CRM</span>, 3 microservices with{" "}
             <span className="text-white font-medium">NestJS, PostgreSQL, Docker</span>, and automated{" "}
-            <span className="text-amber font-medium">AWS EC2</span> pipelines.
+            <span className="text-emerald font-medium">AWS EC2</span> pipelines.
           </motion.p>
 
           {/* High-Impact Action CTAs */}
@@ -467,11 +470,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-wrap items-center gap-3.5 mt-8"
+            className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 mt-8"
           >
             <Magnetic
               href="#projects"
-              className="inline-flex items-center gap-2 bg-signal text-base font-mono text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-full hover:bg-signal-light hover:shadow-glow transition-all"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-signal text-base font-mono text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-full hover:bg-signal-light hover:shadow-glow transition-all"
             >
               <span>Explore Projects</span>
               <ArrowRightIcon className="w-3.5 h-3.5" />
@@ -481,15 +484,15 @@ export default function Hero() {
               href={Bio.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-line hover:border-signal/50 bg-surface text-ink hover:text-signal font-mono text-xs uppercase tracking-widest px-5 py-3 rounded-full transition-all"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-white/10 hover:border-signal/50 bg-neutral-900/60 backdrop-blur-md text-ink hover:text-signal font-mono text-xs uppercase tracking-widest px-5 py-3 rounded-full transition-all"
             >
-              <WhatsappIcon className="w-4 h-4 text-[#25D366]" />
+              <WhatsappIcon className="w-4 h-4 text-emerald" />
               <span>WhatsApp Chat</span>
             </Magnetic>
 
             <button
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 border border-line hover:border-signal/50 bg-surface2/50 text-muted hover:text-ink font-mono text-xs uppercase tracking-widest px-4 py-3 rounded-full transition-all"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-white/10 hover:border-signal/50 bg-neutral-900/60 backdrop-blur-md text-muted hover:text-ink font-mono text-xs uppercase tracking-widest px-4 py-3 rounded-full transition-all"
               title="Copy email to clipboard"
             >
               <FiCopy className="w-3.5 h-3.5 text-signal" />
@@ -561,14 +564,14 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, amount: 0.1, margin: "-50px" }}
         transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 pt-10 border-t border-line/60"
+        className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-16 pt-10 border-t border-white/10"
       >
         {stats.map((s) => (
           <div
             key={s.label}
-            className="glass-card rounded-2xl p-5 text-center group hover:-translate-y-1 transition-all"
+            className="glass-card bg-neutral-900/60 backdrop-blur-md border border-white/10 rounded-2xl p-4 sm:p-5 text-center group hover:-translate-y-1 transition-all"
           >
             <p className="font-display text-3xl md:text-4xl text-ink font-bold group-hover:text-signal transition-colors">
               <Counter

@@ -26,7 +26,7 @@ export default function Experience() {
                   key={exp.id}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.1, margin: "-50px" }}
                   transition={{ duration: 0.5, delay: i * 0.08 }}
                   className="relative group"
                 >
@@ -40,7 +40,7 @@ export default function Experience() {
                   />
 
                   {/* Card Container */}
-                  <div className="rounded-2xl glass-card card-top-accent shine-hover p-6 md:p-8 bg-surface/80 border border-line hover:border-signal/50 transition-all">
+                  <div className="rounded-2xl glass-card card-top-accent shine-hover p-6 md:p-8 bg-neutral-900/60 backdrop-blur-md border border-white/10 hover:border-signal/50 transition-all">
                     {/* Header Row: Role, Company & Date */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                       <div>

@@ -11,7 +11,7 @@ export default function ScrollProgress() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-signal via-[#7ff0e4] to-violet origin-left z-[100] shadow-[0_0_10px_rgba(69,217,201,0.8)]"
+      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-signal via-signal-light to-emerald origin-left z-[100] shadow-[0_0_10px_rgba(6,182,212,0.8)]"
     />
   );
 }

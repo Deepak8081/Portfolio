@@ -3,11 +3,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "../data/data";
 import SectionHeading from "./SectionHeading";
 import { GithubIcon, ExternalIcon, ArrowRightIcon } from "./Icons";
-import { FiLayers, FiMaximize2, FiX, FiCheck, FiCpu, FiExternalLink } from "react-icons/fi";
+import { FiLayers, FiMaximize2, FiX, FiCheck, FiCpu, FiExternalLink, FiChevronDown } from "react-icons/fi";
 
 export default function Projects() {
   const [filter, setFilter] = useState("all");
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showOtherProjects, setShowOtherProjects] = useState(false);
 
   const categories = [
     { key: "all", label: "All Projects" },
@@ -24,7 +25,10 @@ export default function Projects() {
   }, [filter]);
 
   const moyoProject = projects.find((p) => p.id === 0);
-  const otherProjects = filteredProjects.filter((p) => filter !== "all" || p.id !== 0);
+  const featuredGridProjects = filteredProjects.filter(
+    (p) => p.id !== 0 && p.featured,
+  );
+  const archivedProjects = filteredProjects.filter((p) => !p.featured);
 
   return (
     <section id="projects" className="py-12 md:py-24 px-6 md:px-10 relative">
@@ -57,9 +61,9 @@ export default function Projects() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.1, margin: "-50px" }}
             transition={{ duration: 0.6 }}
-            className="mb-12 rounded-3xl glass-panel card-top-accent border border-signal/40 bg-gradient-to-b from-surface/90 to-surface2/90 overflow-hidden shadow-2xl relative group"
+            className="mb-12 rounded-3xl glass-panel card-top-accent border border-white/10 bg-neutral-900/60 backdrop-blur-md overflow-hidden shadow-2xl relative group"
           >
             {/* Ambient Corner Glow */}
             <div className="absolute top-0 right-0 w-80 h-80 bg-signal/10 rounded-full blur-3xl pointer-events-none" />
@@ -125,7 +129,7 @@ export default function Projects() {
                   </h3>
 
                   <div className="flex items-center gap-2 mt-2 mb-4 flex-wrap">
-                    <span className="highlight-pill-amber text-[10px]">
+                    <span className="highlight-pill-secondary text-[10px]">
                       170+ Live Services
                     </span>
                     <span className="highlight-pill text-[10px]">
@@ -178,20 +182,20 @@ export default function Projects() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-4 pt-4 border-t border-line/60">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4 border-t border-white/10">
                   {moyoProject.github && (
                     <a
                       href={moyoProject.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-5 py-2.5 rounded-full bg-signal text-base font-semibold hover:bg-signal-light hover:shadow-glow transition-all"
+                      className="w-full sm:w-auto justify-center inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-5 py-2.5 rounded-full bg-signal text-base font-semibold hover:bg-signal-light hover:shadow-glow transition-all"
                     >
                       <GithubIcon className="w-4 h-4" /> View Repository
                     </a>
                   )}
                   <button
                     onClick={() => setSelectedProject(moyoProject)}
-                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-4 py-2.5 rounded-full border border-line hover:border-signal/50 text-ink hover:text-signal transition-colors"
+                    className="w-full sm:w-auto justify-center inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-4 py-2.5 rounded-full border border-white/10 hover:border-signal/50 text-ink hover:text-signal transition-colors"
                   >
                     Quick Specs
                   </button>
@@ -201,134 +205,233 @@ export default function Projects() {
           </motion.div>
         )}
 
-        {/* Other Projects Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {otherProjects.map((p, i) => (
-              <motion.div
-                key={p.id}
-                layout
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: (i % 3) * 0.08 }}
-              >
-                <article className="group h-full rounded-2xl border border-line bg-surface/85 overflow-hidden hover:border-signal/50 glass-card card-top-accent shine-hover flex flex-col justify-between transition-all duration-300">
-                  <div>
-                    {/* Card Browser Preview Frame */}
-                    <div className="p-3 pb-0">
-                      <div className="rounded-xl overflow-hidden border border-line bg-surface2 shadow-md">
-                        <div className="flex items-center justify-between px-3 py-2 bg-base border-b border-line">
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-[#F0605C]" />
-                            <span className="w-2 h-2 rounded-full bg-[#F0BB4D]" />
-                            <span className="w-2 h-2 rounded-full bg-[#45D9C9]" />
-                            <span className="ml-2 font-mono text-[9px] text-muted truncate max-w-[140px]">
-                              {(p.webapp || p.github || "project")
-                                .replace(/^https?:\/\//, "")
-                                .split("/")[0]}
+        {/* Featured Case Studies Grid */}
+        {featuredGridProjects.length > 0 && (
+          <div className="grid sm:grid-cols-2 gap-6">
+            <AnimatePresence mode="popLayout">
+              {featuredGridProjects.map((p, i) => (
+                <motion.div
+                  key={p.id}
+                  layout
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1, margin: "-50px" }}
+                  transition={{ duration: 0.45, delay: (i % 2) * 0.08 }}
+                >
+                  <article className="group h-full rounded-2xl border border-white/10 bg-neutral-900/60 backdrop-blur-md overflow-hidden hover:border-signal/50 glass-card card-top-accent shine-hover flex flex-col justify-between transition-all duration-300">
+                    <div>
+                      {/* Card Browser Preview Frame */}
+                      <div className="p-3 pb-0">
+                        <div className="rounded-xl overflow-hidden border border-white/10 bg-surface2 shadow-md">
+                          <div className="flex items-center justify-between px-3 py-2 bg-base border-b border-white/10">
+                            <div className="flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#F0605C]" />
+                              <span className="w-2 h-2 rounded-full bg-[#F0BB4D]" />
+                              <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+                              <span className="ml-2 font-mono text-[9px] text-muted truncate max-w-[140px]">
+                                {(p.webapp || p.github || "project")
+                                  .replace(/^https?:\/\//, "")
+                                  .split("/")[0]}
+                              </span>
+                            </div>
+                            <button
+                              onClick={() => setSelectedProject(p)}
+                              className="text-muted hover:text-signal"
+                              title="Preview"
+                            >
+                              <FiMaximize2 className="w-3 h-3" />
+                            </button>
+                          </div>
+
+                          {/* Image */}
+                          <div
+                            onClick={() => setSelectedProject(p)}
+                            className="relative aspect-[16/10] overflow-hidden cursor-pointer"
+                          >
+                            <img
+                              src={p.image}
+                              alt={p.title}
+                              loading="lazy"
+                              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-base/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Card Content */}
+                      <div className="p-5">
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-signal bg-signal/10 px-2 py-0.5 rounded border border-signal/20">
+                            {p.badge || p.category}
+                          </span>
+                          <span className="font-mono text-[10px] text-slate-300">
+                            {p.date}
+                          </span>
+                        </div>
+
+                        <h4 className="font-display text-base font-bold text-white group-hover:text-signal transition-colors mb-2">
+                          {p.title}
+                        </h4>
+
+                        <p className="text-slate-300 text-xs leading-relaxed line-clamp-3 mb-4 font-normal">
+                          {p.description}
+                        </p>
+
+                        {/* Tech Pills */}
+                        <div className="flex flex-wrap gap-1 mb-4">
+                          {p.tags.slice(0, 4).map((t) => (
+                            <span
+                              key={t}
+                              className="font-mono text-[9px] uppercase tracking-wider text-slate-300 bg-surface2/90 px-2 py-0.5 rounded border border-white/10"
+                            >
+                              {t}
                             </span>
+                          ))}
+                          {p.tags.length > 4 && (
+                            <span className="font-mono text-[9px] text-muted/60 px-1 py-0.5">
+                              +{p.tags.length - 4}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Links Row */}
+                    <div className="px-5 pb-5 pt-3 border-t border-white/10 flex items-center justify-between font-mono text-xs uppercase tracking-wider">
+                      <div className="flex items-center gap-3">
+                        {p.github && (
+                          <a
+                            href={p.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-ink hover:text-signal transition-colors"
+                          >
+                            <GithubIcon className="w-3.5 h-3.5" /> Code
+                          </a>
+                        )}
+                        {p.webapp && (
+                          <a
+                            href={p.webapp}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-emerald hover:underline transition-colors"
+                          >
+                            <ExternalIcon className="w-3.5 h-3.5" /> Live
+                          </a>
+                        )}
+                      </div>
+
+                      <button
+                        onClick={() => setSelectedProject(p)}
+                        className="text-muted hover:text-ink text-[11px]"
+                      >
+                        Details &gt;
+                      </button>
+                    </div>
+                  </article>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+        )}
+
+        {/* Expandable Other Projects & Utility Archive Accordion */}
+        {archivedProjects.length > 0 && (
+          <div className="mt-10 rounded-2xl border border-white/10 bg-neutral-900/60 backdrop-blur-md overflow-hidden">
+            <button
+              onClick={() => setShowOtherProjects((prev) => !prev)}
+              aria-expanded={showOtherProjects}
+              className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 text-left hover:bg-white/[0.03] transition-colors"
+            >
+              <div>
+                <h3 className="font-display text-base sm:text-lg font-bold text-white">
+                  Other Projects &amp; Utility Archive
+                </h3>
+                <p className="font-mono text-xs text-muted mt-0.5">
+                  {archivedProjects.length} additional full-stack &amp; frontend builds (Job Portal, LMS, Wanderlust, Weather, Todo)
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-signal shrink-0">
+                <span>{showOtherProjects ? "Hide" : "Explore"}</span>
+                <FiChevronDown
+                  className={`w-4 h-4 transition-transform duration-300 ${
+                    showOtherProjects ? "rotate-180" : ""
+                  }`}
+                />
+              </span>
+            </button>
+
+            <AnimatePresence initial={false}>
+              {showOtherProjects && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="overflow-hidden border-t border-white/10"
+                >
+                  <div className="p-5 sm:p-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {archivedProjects.map((p) => (
+                      <div
+                        key={p.id}
+                        className="rounded-xl border border-white/10 bg-surface/60 p-4 flex flex-col justify-between hover:border-signal/40 transition-colors"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-emerald bg-emerald/10 px-2 py-0.5 rounded border border-emerald/25">
+                              {p.badge || p.category}
+                            </span>
+                            <span className="font-mono text-[10px] text-muted">
+                              {p.date}
+                            </span>
+                          </div>
+                          <h4 className="font-display text-sm font-bold text-white mb-1.5">
+                            {p.title}
+                          </h4>
+                          <p className="text-slate-300 text-xs leading-relaxed line-clamp-2 mb-3">
+                            {p.description}
+                          </p>
+                        </div>
+
+                        <div className="pt-3 border-t border-white/10 flex items-center justify-between font-mono text-xs">
+                          <div className="flex items-center gap-3">
+                            {p.github && (
+                              <a
+                                href={p.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-1 text-ink hover:text-signal transition-colors"
+                              >
+                                <GithubIcon className="w-3.5 h-3.5" /> Code
+                              </a>
+                            )}
+                            {p.webapp && (
+                              <a
+                                href={p.webapp}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-1 text-emerald hover:underline transition-colors"
+                              >
+                                <ExternalIcon className="w-3.5 h-3.5" /> Live
+                              </a>
+                            )}
                           </div>
                           <button
                             onClick={() => setSelectedProject(p)}
-                            className="text-muted hover:text-signal"
-                            title="Preview"
+                            className="text-muted hover:text-ink text-[11px]"
                           >
-                            <FiMaximize2 className="w-3 h-3" />
+                            Details &gt;
                           </button>
                         </div>
-
-                        {/* Image */}
-                        <div
-                          onClick={() => setSelectedProject(p)}
-                          className="relative aspect-[16/10] overflow-hidden cursor-pointer"
-                        >
-                          <img
-                            src={p.image}
-                            alt={p.title}
-                            loading="lazy"
-                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-base/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                        </div>
                       </div>
-                    </div>
-
-                    {/* Card Content */}
-                    <div className="p-5">
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-signal bg-signal/10 px-2 py-0.5 rounded border border-signal/20">
-                          {p.badge || p.category}
-                        </span>
-                        <span className="font-mono text-[10px] text-slate-300">
-                          {p.date}
-                        </span>
-                      </div>
-
-                      <h4 className="font-display text-base font-bold text-white group-hover:text-signal transition-colors mb-2">
-                        {p.title}
-                      </h4>
-
-                      <p className="text-slate-300 text-xs leading-relaxed line-clamp-3 mb-4 font-normal">
-                        {p.description}
-                      </p>
-
-                      {/* Tech Pills */}
-                      <div className="flex flex-wrap gap-1 mb-4">
-                        {p.tags.slice(0, 4).map((t) => (
-                          <span
-                            key={t}
-                            className="font-mono text-[9px] uppercase tracking-wider text-slate-300 bg-surface2/90 px-2 py-0.5 rounded border border-line"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                        {p.tags.length > 4 && (
-                          <span className="font-mono text-[9px] text-muted/60 px-1 py-0.5">
-                            +{p.tags.length - 4}
-                          </span>
-                        )}
-                      </div>
-                    </div>
+                    ))}
                   </div>
-
-                  {/* Links Row */}
-                  <div className="px-5 pb-5 pt-3 border-t border-line/60 flex items-center justify-between font-mono text-xs uppercase tracking-wider">
-                    <div className="flex items-center gap-3">
-                      {p.github && (
-                        <a
-                          href={p.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 text-ink hover:text-signal transition-colors"
-                        >
-                          <GithubIcon className="w-3.5 h-3.5" /> Code
-                        </a>
-                      )}
-                      {p.webapp && (
-                        <a
-                          href={p.webapp}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 text-signal hover:underline transition-colors"
-                        >
-                          <ExternalIcon className="w-3.5 h-3.5" /> Demo
-                        </a>
-                      )}
-                    </div>
-
-                    <button
-                      onClick={() => setSelectedProject(p)}
-                      className="text-muted hover:text-ink text-[11px]"
-                    >
-                      Details &gt;
-                    </button>
-                  </div>
-                </article>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
       </div>
 
       {/* Interactive Project Details Modal */}
@@ -364,7 +467,7 @@ export default function Projects() {
               </h3>
 
               {selectedProject.metrics && (
-                <p className="font-mono text-xs text-amber mb-4">
+                <p className="font-mono text-xs text-emerald mb-4">
                   {selectedProject.metrics}
                 </p>
               )}
@@ -400,13 +503,13 @@ export default function Projects() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-line">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-4 border-t border-white/10">
                 {selectedProject.github && (
                   <a
                     href={selectedProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface2 border border-line hover:border-signal/50 text-ink hover:text-signal font-mono text-xs uppercase tracking-wider transition-all"
+                    className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface2 border border-white/10 hover:border-signal/50 text-ink hover:text-signal font-mono text-xs uppercase tracking-wider transition-all"
                   >
                     <GithubIcon className="w-4 h-4" /> Source Code
                   </a>
@@ -416,7 +519,7 @@ export default function Projects() {
                     href={selectedProject.webapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-signal text-base font-semibold font-mono text-xs uppercase tracking-wider hover:bg-signal-light hover:shadow-glow transition-all"
+                    className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-signal text-base font-semibold font-mono text-xs uppercase tracking-wider hover:bg-signal-light hover:shadow-glow transition-all"
                   >
                     <ExternalIcon className="w-4 h-4" /> View Live Application
                   </a>

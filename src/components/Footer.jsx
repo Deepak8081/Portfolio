@@ -54,7 +54,7 @@ export default function Footer() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.1, margin: "-50px" }}
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-signal bg-signal/10 border border-signal/30 px-3.5 py-1.5 rounded-full shimmer-badge mb-4"
           >
@@ -65,7 +65,7 @@ export default function Footer() {
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.1, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
             className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight"
           >
@@ -76,11 +76,11 @@ export default function Footer() {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.1, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.15 }}
             className="text-slate-200 mt-4 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed font-normal"
           >
-            Currently open to <span className="text-white font-semibold">full-stack &amp; DevOps roles</span>,{" "}
+            Currently open to <span className="text-white font-semibold">full-stack developer roles</span>,{" "}
             <span className="text-cyan-300 font-medium">high-concurrency architecture consulting</span>, and{" "}
             <span className="text-white font-medium">forward-thinking engineering teams</span>.
           </motion.p>
@@ -90,9 +90,9 @@ export default function Footer() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.1, margin: "-50px" }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="rounded-3xl glass-panel p-6 sm:p-8 border border-lineLight bg-surface/85 shadow-2xl mb-12"
+          className="rounded-3xl glass-panel p-6 sm:p-8 border border-white/10 bg-neutral-900/60 backdrop-blur-md shadow-2xl mb-12"
         >
           {/* Quick Message Intent Selector */}
           <div className="mb-6">

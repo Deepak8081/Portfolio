@@ -18,8 +18,8 @@ body {
 }
 
 ::selection {
-  background: #45d9c9;
-  color: #0a0e12;
+  background: #06b6d4;
+  color: #030712;
 }
 
 ::-webkit-scrollbar {
@@ -33,11 +33,11 @@ body {
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #45d9c9;
+  background: #06b6d4;
 }
 
 :focus-visible {
-  outline: 2px solid #45d9c9;
+  outline: 2px solid #06b6d4;
   outline-offset: 3px;
 }
 
@@ -65,16 +65,16 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #45d9c9 0%, #7ff0e4 50%, #45d9c9 100%);
+  background: linear-gradient(90deg, #06b6d4 0%, #22d3ee 50%, #06b6d4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 
-/* Electric Animated Multi-stop Shimmer Text (jvs-website style) */
+/* Electric Cyan + Emerald Shimmer Text */
 .text-gradient-electric {
-  background: linear-gradient(90deg, #38bdf8 0%, #7dd3fc 25%, #45d9c9 50%, #a78bfa 75%, #38bdf8 100%);
+  background: linear-gradient(90deg, #06b6d4 0%, #22d3ee 35%, #10b981 70%, #06b6d4 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -84,31 +84,15 @@ body {
 }
 
 .text-gradient-cyan {
-  background: linear-gradient(135deg, #ffffff 0%, #7dd3fc 45%, #45d9c9 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #22d3ee 50%, #06b6d4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 
-.text-gradient-blue {
-  background: linear-gradient(135deg, #93c5fd 0%, #38bdf8 45%, #818cf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.text-gradient-purple {
-  background: linear-gradient(135deg, #e7ecf2 0%, #a78bfa 50%, #45d9c9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.text-gradient-gold {
-  background: linear-gradient(135deg, #f0a857 0%, #ffd08a 100%);
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #a7f3d0 0%, #34d399 50%, #10b981 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -117,9 +101,9 @@ body {
 
 /* Luminous Highlight Keywords & Pills */
 .highlight-keyword {
-  color: #7dd3fc;
+  color: #22d3ee;
   font-weight: 600;
-  text-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+  text-shadow: 0 0 16px rgba(6, 182, 212, 0.35);
 }
 
 .highlight-pill {
@@ -128,24 +112,24 @@ body {
   gap: 0.35rem;
   padding: 0.15rem 0.65rem;
   border-radius: 9999px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #7dd3fc;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  color: #22d3ee;
   font-size: 0.75rem;
   font-family: var(--font-mono, monospace);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.highlight-pill-amber {
+.highlight-pill-secondary {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   padding: 0.15rem 0.65rem;
   border-radius: 9999px;
-  background: rgba(240, 168, 87, 0.12);
-  border: 1px solid rgba(240, 168, 87, 0.35);
-  color: #ffd08a;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
   font-size: 0.75rem;
   font-family: var(--font-mono, monospace);
   letter-spacing: 0.05em;
@@ -153,26 +137,26 @@ body {
 }
 
 .text-glow {
-  text-shadow: 0 0 20px rgba(69, 217, 201, 0.35);
+  text-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
 }
 
-/* Premium Glass Surface with Specular Rim Highlight */
+/* Consistent Glassmorphism Surfaces */
 .glass-panel {
-  background: rgba(10, 16, 26, 0.75);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(23, 23, 23, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 
     0 15px 35px -10px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 .glass-card {
   position: relative;
-  background: linear-gradient(135deg, rgba(14, 21, 33, 0.85) 0%, rgba(9, 14, 23, 0.92) 100%);
+  background: rgba(23, 23, 23, 0.6);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 
     0 10px 30px -10px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
@@ -180,13 +164,13 @@ body {
 }
 
 .glass-card:hover {
-  border-color: rgba(69, 217, 201, 0.45);
-  background: linear-gradient(135deg, rgba(18, 28, 44, 0.92) 0%, rgba(11, 18, 30, 0.96) 100%);
+  border-color: rgba(6, 182, 212, 0.45);
+  background: rgba(23, 23, 23, 0.78);
   transform: translateY(-4px);
   box-shadow: 
     0 20px 45px -12px rgba(0, 0, 0, 0.8),
-    0 0 30px -8px rgba(69, 217, 201, 0.2),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    0 0 30px -8px rgba(6, 182, 212, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
 }
 
 /* JVS-Style Top Luminous Accent Line on Cards */
@@ -201,7 +185,7 @@ body {
   left: 10%;
   right: 10%;
   height: 1px;
-  background: linear-gradient(to right, transparent, rgba(56, 189, 248, 0.5), transparent);
+  background: linear-gradient(to right, transparent, rgba(6, 182, 212, 0.5), transparent);
   border-radius: 9999px;
   opacity: 0.65;
   transition: opacity 0.4s ease, background 0.4s ease;
@@ -211,7 +195,7 @@ body {
 
 .card-top-accent:hover::before {
   opacity: 1;
-  background: linear-gradient(to right, transparent, rgba(69, 217, 201, 0.95), transparent);
+  background: linear-gradient(to right, transparent, rgba(16, 185, 129, 0.9), transparent);
 }
 
 /* JVS-Style Sweeping Light Beam on Hover */

@@ -25,7 +25,7 @@ export default function BackgroundAtmosphere() {
         className="ambient-glow -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-cyan-500/25 blur-[140px]"
       />
 
-      {/* Ambient Violet/Indigo Glow for color depth */}
+      {/* Ambient Emerald Glow for color depth */}
       <motion.div
         animate={{
           scale: [1, 1.2, 1],
@@ -38,10 +38,10 @@ export default function BackgroundAtmosphere() {
           ease: "easeInOut",
           delay: 1,
         }}
-        className="ambient-glow top-1/4 -right-40 w-[600px] h-[600px] bg-blue-600/20 blur-[150px]"
+        className="ambient-glow top-1/4 -right-40 w-[600px] h-[600px] bg-emerald/15 blur-[150px]"
       />
 
-      {/* Ambient Emerald/Teal Glow mid-page */}
+      {/* Ambient Cyan/Emerald Glow mid-page */}
       <motion.div
         animate={{
           scale: [1, 1.15, 1],
@@ -54,7 +54,7 @@ export default function BackgroundAtmosphere() {
           ease: "easeInOut",
           delay: 2,
         }}
-        className="ambient-glow top-2/3 -left-40 w-[600px] h-[600px] bg-teal-500/15 blur-[150px]"
+        className="ambient-glow top-2/3 -left-40 w-[600px] h-[600px] bg-emerald/15 blur-[150px]"
       />
 
       {/* Bottom Ambient Glow */}

@@ -103,7 +103,7 @@ export default function Skills() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.3 }}
-                  className="rounded-2xl glass-card card-top-accent shine-hover p-6 border border-line bg-surface/75 flex flex-col justify-between"
+                  className="rounded-2xl glass-card card-top-accent shine-hover p-6 border border-white/10 bg-neutral-900/60 backdrop-blur-md flex flex-col justify-between"
                 >
                   <div>
                     {/* Header with Icon and Count */}

@@ -254,7 +254,7 @@ export default function Projects() {
                   Other Projects &amp; Utility Archive
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  {archivedProjects.length} additional full-stack &amp; frontend builds (Job Portal, LMS, Wanderlust, Weather, Todo)
+                  {archivedProjects.length} additional full-stack &amp; frontend builds (ERP, Job Portal, LMS, Wanderlust, Weather, Todo)
                 </p>
               </div>
               <span className="min-h-[40px] inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-slate-950 bg-signal px-4 py-2 rounded-full shrink-0">

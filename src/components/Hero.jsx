@@ -332,9 +332,9 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex items-center gap-3 mt-5 text-slate-400"
+            className="flex items-center gap-3 mt-5 text-slate-200"
           >
-            <span className="text-xs text-slate-400">Profiles:</span>
+            <span className="text-xs text-slate-300 font-medium">Profiles:</span>
             <a
               href={Bio.github}
               target="_blank"
@@ -405,7 +405,7 @@ export default function Hero() {
                 suffix={s.suffix}
               />
             </p>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-300 mt-1">
               {s.label}
             </p>
           </div>

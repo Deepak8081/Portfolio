@@ -20,7 +20,7 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="pt-12 md:pt-16 pb-10 px-6 md:px-10 border-t border-slate-800 relative overflow-hidden bg-surface/20"
+      className="pt-12 md:pt-16 pb-10 px-4 sm:px-6 md:px-10 border-t border-slate-800 relative overflow-hidden bg-surface/20"
     >
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Eyebrow & Status */}
@@ -45,16 +45,16 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1, margin: "-50px" }}
           transition={{ duration: 0.5 }}
-          className="rounded-2xl p-6 border border-slate-800 bg-slate-900/60 mb-10"
+          className="rounded-2xl p-4 sm:p-6 border border-slate-800 bg-slate-900/60 mb-10"
         >
           <div className="grid sm:grid-cols-3 gap-4">
             {/* Email Box */}
-            <div className="p-4 rounded-xl bg-base/60 border border-slate-800 flex flex-col justify-between">
+            <div className="p-4 sm:p-5 rounded-xl bg-base/80 border border-slate-800 flex flex-col justify-between">
               <div>
-                <span className="text-xs text-slate-400 flex items-center gap-1.5 mb-1">
+                <span className="text-xs text-slate-300 flex items-center gap-1.5 mb-1">
                   <FiMail className="w-3.5 h-3.5 text-signal" /> Direct Email
                 </span>
-                <p className="text-xs text-slate-200 truncate font-medium">
+                <p className="text-xs text-white truncate font-medium">
                   {Bio.email}
                 </p>
               </div>
@@ -76,12 +76,12 @@ export default function Footer() {
             </div>
 
             {/* WhatsApp Box */}
-            <div className="p-4 rounded-xl bg-base/60 border border-slate-800 flex flex-col justify-between">
+            <div className="p-4 sm:p-5 rounded-xl bg-base/80 border border-slate-800 flex flex-col justify-between">
               <div>
-                <span className="text-xs text-slate-400 flex items-center gap-1.5 mb-1">
+                <span className="text-xs text-slate-300 flex items-center gap-1.5 mb-1">
                   <WhatsappIcon className="w-3.5 h-3.5 text-signal" /> WhatsApp
                 </span>
-                <p className="text-xs text-slate-200 font-medium">
+                <p className="text-xs text-white font-medium">
                   {Bio.phone}
                 </p>
               </div>
@@ -105,12 +105,12 @@ export default function Footer() {
             </div>
 
             {/* LinkedIn & GitHub Box */}
-            <div className="p-4 rounded-xl bg-base/60 border border-slate-800 flex flex-col justify-between">
+            <div className="p-4 sm:p-5 rounded-xl bg-base/80 border border-slate-800 flex flex-col justify-between">
               <div>
-                <span className="text-xs text-slate-400 flex items-center gap-1.5 mb-1">
+                <span className="text-xs text-slate-300 flex items-center gap-1.5 mb-1">
                   <LinkedinIcon className="w-3.5 h-3.5 text-signal" /> Professional Profiles
                 </span>
-                <p className="text-xs text-slate-200 font-medium">
+                <p className="text-xs text-white font-medium">
                   LinkedIn &amp; GitHub
                 </p>
               </div>

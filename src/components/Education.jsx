@@ -15,7 +15,7 @@ export default function Education() {
           title="Education"
         />
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="max-w-3xl">
           {education.map((ed, i) => (
             <motion.div
               key={ed.id}

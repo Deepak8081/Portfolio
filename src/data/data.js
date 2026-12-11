@@ -43,7 +43,7 @@ export const Bio = {
 export const stats = [
   { label: "Years Experience", number: 1.5, decimals: 1, suffix: "+" },
   { label: "Bookable Services", number: 170, decimals: 0, suffix: "+" },
-  { label: "Projects Built", number: 15, decimals: 0, suffix: "+" },
+  { label: "Projects Built", number: 11, decimals: 0, suffix: "" },
   { label: "Roles Held", number: 4, decimals: 0, suffix: "" },
 ];
 
@@ -204,18 +204,12 @@ export const experiences = [
     skills: [
       "React",
       "Next.js",
-      "Admin Panel / CRM",
-      "Node.js",
-      "Express.js",
       "NestJS",
-      "MongoDB",
+      "Node.js",
       "PostgreSQL",
-      "Tailwind CSS",
-      "AWS",
       "Docker",
-      "CI/CD",
-      "Knex.js",
-      "Prisma",
+      "AWS",
+      "Redis",
     ],
   },
   {
@@ -265,24 +259,6 @@ export const education = [
     badgeLabel: "B.Tech CSE",
     degree: "B.Tech in Computer Science & Engineering",
     desc: "Graduated with a Bachelor of Technology in Computer Science and Engineering, focusing on software engineering, algorithms, and full-stack web development.",
-  },
-  {
-    id: 1,
-    school: "Core CS Coursework",
-    date: "2021 – 2025",
-    badge: "B.Tech Curriculum",
-    badgeLabel: "Coursework",
-    degree: "Computer Science Fundamentals",
-    desc: "Data Structures & Algorithms, Database Management Systems (DBMS), Operating Systems, Computer Networks, and Object-Oriented Software Engineering.",
-  },
-  {
-    id: 2,
-    school: "Full Stack & Cloud Practice",
-    date: "2023 – 2025",
-    badge: "Production Projects",
-    badgeLabel: "Focus",
-    degree: "Full Stack & Cloud Development",
-    desc: "Hands-on experience building React, Next.js, and NestJS applications, containerized services with Docker, and CI/CD pipelines on AWS EC2.",
   },
 ];
 
@@ -382,7 +358,7 @@ export const projects = [
     title: "ERP System — Enterprise Resource Planning",
     date: "Jul 2025 – Sep 2025",
     category: "fullstack",
-    featured: true,
+    featured: false,
     badge: "Enterprise SaaS",
     metrics: "Internal Network • Real-time Chat • RBAC",
     description:

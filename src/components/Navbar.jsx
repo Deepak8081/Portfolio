@@ -157,29 +157,29 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden mt-2 rounded-2xl glass-panel border border-line bg-surface/95"
+            className="md:hidden overflow-hidden mt-2 rounded-2xl border border-slate-800 bg-slate-900"
           >
-            <ul className="flex flex-col p-5 gap-3 font-mono text-xs uppercase tracking-widest text-muted">
+            <ul className="flex flex-col p-4 gap-1.5 text-sm font-medium text-slate-100">
               {links.map((l) => (
                 <li key={l.href}>
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="block py-2 px-3 rounded-lg hover:bg-surface2 hover:text-signal transition-colors"
+                    className="min-h-[44px] flex items-center px-3 rounded-lg text-slate-100 hover:bg-slate-800 hover:text-signal transition-colors"
                   >
                     {l.label}
                   </a>
                 </li>
               ))}
-              <li className="pt-2 border-t border-line flex items-center justify-between">
+              <li className="pt-2 mt-1 border-t border-slate-800 flex items-center justify-between">
                 <button
                   onClick={() => {
                     handleCopyEmail();
                     setOpen(false);
                   }}
-                  className="inline-flex items-center gap-2 text-[11px] text-muted hover:text-signal py-1"
+                  className="min-h-[44px] w-full inline-flex items-center gap-2 px-3 rounded-lg text-xs text-slate-200 hover:bg-slate-800 hover:text-signal"
                 >
-                  <FiMail className="w-3.5 h-3.5 text-signal" />
+                  <FiMail className="w-4 h-4 text-signal" />
                   Copy: {Bio.email}
                 </button>
               </li>

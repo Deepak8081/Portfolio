@@ -52,43 +52,43 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-4 md:px-8 py-3 transition-all duration-300">
       <nav
-        className={`max-w-6xl mx-auto rounded-2xl transition-all duration-300 flex items-center justify-between px-5 md:px-7 h-14 md:h-16 card-top-accent ${
+        className={`max-w-6xl mx-auto rounded-2xl transition-colors flex items-center justify-between px-5 md:px-7 h-14 md:h-16 border ${
           scrolled
-            ? "glass-panel bg-surface/90 border-lineLight/80 shadow-2xl shadow-black/80"
-            : "bg-surface/50 backdrop-blur-md border border-white/10"
+            ? "bg-slate-900/95 border-slate-800"
+            : "bg-slate-900/80 border-slate-800"
         }`}
       >
         {/* Brand */}
         <a
           href="#top"
-          className="group flex items-center gap-2.5 font-mono text-sm tracking-tight text-white"
+          className="group flex items-center gap-2.5 text-sm tracking-tight text-white"
         >
-          <span className="w-8 h-8 rounded-lg bg-surface2 border border-line group-hover:border-signal/60 group-hover:shadow-[0_0_15px_rgba(56,189,248,0.35)] flex items-center justify-center font-display font-bold text-signal text-base transition-all shadow-inner">
+          <span className="w-8 h-8 rounded-lg bg-base border border-slate-800 group-hover:border-signal/60 flex items-center justify-center font-display font-bold text-signal text-base transition-colors">
             D
           </span>
-          <span className="font-medium tracking-tight">
+          <span className="font-display font-semibold tracking-tight">
             deepak<span className="text-signal">.dev</span>
           </span>
         </a>
 
         {/* Desktop Nav Links */}
-        <ul className="hidden md:flex items-center gap-1 lg:gap-2 font-mono text-xs uppercase tracking-widest text-slate-400 bg-surface2/80 border border-line rounded-full px-3 py-1.5 backdrop-blur-md shadow-inner">
+        <ul className="hidden md:flex items-center gap-1 lg:gap-2 text-xs font-medium text-slate-300 bg-base/70 border border-slate-800 rounded-full px-3 py-1">
           {links.map((l) => {
             const isActive = activeSection === l.href.substring(1);
             return (
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className={`px-3 py-1 rounded-full transition-all relative inline-block ${
+                  className={`px-3 py-1.5 rounded-full transition-colors relative inline-block ${
                     isActive
-                      ? "text-cyan-300 font-bold"
+                      ? "text-signal font-semibold"
                       : "hover:text-white text-slate-300"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-signal/15 border border-signal/40 rounded-full -z-10 shadow-[0_0_15px_rgba(56,189,248,0.25)]"
+                      className="absolute inset-0 bg-signal/15 border border-signal/40 rounded-full -z-10"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -105,10 +105,10 @@ export default function Navbar() {
           <button
             onClick={handleCopyEmail}
             title="Copy email to clipboard"
-            className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs text-slate-300 hover:text-signal border border-line hover:border-signal/40 bg-surface2/70 px-3.5 py-1.5 rounded-full transition-all hover:bg-surface2"
+            className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-signal border border-slate-800 hover:border-signal/40 bg-base/70 px-3.5 py-2 rounded-full transition-colors"
           >
             <FiMail className="w-3.5 h-3.5 text-signal" />
-            <span className="hidden lg:inline text-[11px] uppercase tracking-wider">
+            <span className="hidden lg:inline">
               Copy Email
             </span>
           </button>
@@ -118,7 +118,7 @@ export default function Navbar() {
             href={Bio.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] md:text-xs uppercase tracking-widest bg-signal text-base font-semibold px-3.5 md:px-4 py-1.5 md:py-2 rounded-full hover:bg-signal-light hover:shadow-glow transition-all"
+            className="min-h-[40px] inline-flex items-center gap-1.5 text-xs uppercase tracking-wider bg-signal text-base font-semibold px-4 py-2 rounded-full hover:bg-signal-light transition-colors"
           >
             <span>Resume</span>
             <ArrowUpRightIcon className="w-3.5 h-3.5" />
@@ -127,7 +127,7 @@ export default function Navbar() {
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden text-ink w-9 h-9 flex flex-col items-center justify-center gap-1.5 bg-surface2 border border-line rounded-xl"
+            className="md:hidden text-ink w-10 h-10 flex flex-col items-center justify-center gap-1.5 bg-base border border-slate-800 rounded-xl"
             aria-label="Toggle menu"
           >
             <span

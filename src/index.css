@@ -10,6 +10,7 @@ html,
 body {
   background-color: #030712;
   color: #f1f5f9;
+  overflow-x: hidden;
 }
 
 body {
@@ -41,227 +42,36 @@ body {
   outline-offset: 3px;
 }
 
-.grain {
-  background-image: radial-gradient(#232b33 0.6px, transparent 0.6px);
-  background-size: 22px 22px;
-}
-
-/* Cybernetic subtle grid pattern with smooth radial fade */
-.grid-bg {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-}
-
-.radial-mask {
-  mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 80%);
-  -webkit-mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 80%);
-}
-
-@keyframes gradient-x {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.text-gradient {
-  background: linear-gradient(90deg, #06b6d4 0%, #22d3ee 50%, #06b6d4 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-/* Electric Cyan + Emerald Shimmer Text */
-.text-gradient-electric {
-  background: linear-gradient(90deg, #06b6d4 0%, #22d3ee 35%, #10b981 70%, #06b6d4 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: gradient-x 6s ease infinite;
-}
-
+.text-gradient,
+.text-gradient-electric,
 .text-gradient-cyan {
-  background: linear-gradient(135deg, #ffffff 0%, #22d3ee 50%, #06b6d4 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: #06b6d4;
 }
 
 .text-gradient-emerald {
-  background: linear-gradient(135deg, #a7f3d0 0%, #34d399 50%, #10b981 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: #f8fafc;
 }
 
-/* Luminous Highlight Keywords & Pills */
 .highlight-keyword {
-  color: #22d3ee;
+  color: #06b6d4;
   font-weight: 600;
-  text-shadow: 0 0 16px rgba(6, 182, 212, 0.35);
 }
 
-.highlight-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.15rem 0.65rem;
-  border-radius: 9999px;
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.3);
-  color: #22d3ee;
-  font-size: 0.75rem;
-  font-family: var(--font-mono, monospace);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.highlight-pill-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.15rem 0.65rem;
-  border-radius: 9999px;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #34d399;
-  font-size: 0.75rem;
-  font-family: var(--font-mono, monospace);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.text-glow {
-  text-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
-}
-
-/* Consistent Glassmorphism Surfaces */
 .glass-panel {
-  background: rgba(23, 23, 23, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 
-    0 15px 35px -10px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid #1e293b;
 }
 
 .glass-card {
   position: relative;
-  background: rgba(23, 23, 23, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 
-    0 10px 30px -10px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid #1e293b;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(6, 182, 212, 0.45);
-  background: rgba(23, 23, 23, 0.78);
-  transform: translateY(-4px);
-  box-shadow: 
-    0 20px 45px -12px rgba(0, 0, 0, 0.8),
-    0 0 30px -8px rgba(6, 182, 212, 0.2),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-}
-
-/* JVS-Style Top Luminous Accent Line on Cards */
-.card-top-accent {
-  position: relative;
-}
-
-.card-top-accent::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 10%;
-  right: 10%;
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgba(6, 182, 212, 0.5), transparent);
-  border-radius: 9999px;
-  opacity: 0.65;
-  transition: opacity 0.4s ease, background 0.4s ease;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.card-top-accent:hover::before {
-  opacity: 1;
-  background: linear-gradient(to right, transparent, rgba(16, 185, 129, 0.9), transparent);
-}
-
-/* JVS-Style Sweeping Light Beam on Hover */
-.shine-hover {
-  position: relative;
-  overflow: hidden;
-}
-
-.shine-hover::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -130%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.08),
-    transparent
-  );
-  transform: skewX(-20deg);
-  transition: none;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.shine-hover:hover::after {
-  animation: shimmer-sweep 0.8s ease forwards;
-}
-
-@keyframes shimmer-sweep {
-  0% { left: -130%; }
-  100% { left: 160%; }
-}
-
-/* Ambient glow orb */
-.ambient-glow {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(100px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Shimmer animation bar */
-.shimmer-badge {
-  position: relative;
-  overflow: hidden;
-}
-
-.shimmer-badge::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.15) 50%,
-    transparent 100%
-  );
-  transform: translateX(-100%);
-  animation: shimmer 3s infinite;
+  border-color: rgba(6, 182, 212, 0.5);
+  background: rgba(15, 23, 42, 0.8);
 }
 
 @media (prefers-reduced-motion: reduce) {

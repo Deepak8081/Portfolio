@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
+import { BlurFade } from "./ui/blur-fade";
 import { FiServer, FiCpu, FiDatabase } from "react-icons/fi";
 
 export default function About() {
@@ -14,12 +14,14 @@ export default function About() {
         {/* 4-Card Row: MOYO Current Focus + 3 Skill Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Card 1: MOYO Current Focus */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1, margin: "-50px" }}
-            transition={{ duration: 0.5 }}
-            className="rounded-2xl p-6 flex flex-col justify-between border border-slate-800 bg-slate-900/60 hover:border-signal/50 transition-colors"
+          <BlurFade
+            inView
+            direction="up"
+            offset={12}
+            delay={0}
+            duration={0.5}
+            blur="6px"
+            className="rounded-2xl p-6 flex flex-col justify-between border border-slate-800 bg-slate-900/60"
           >
             <div>
               <p className="text-[13px] font-medium text-signal mb-1.5">
@@ -30,7 +32,10 @@ export default function About() {
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed mt-2">
                 Developed the customer portal, operations{" "}
-                <strong className="text-white font-medium">Admin Panel &amp; CRM</strong>, and booking APIs for 170+ bookable services in Noida.
+                <strong className="text-white font-medium">
+                  Admin Panel &amp; CRM
+                </strong>
+                , and booking APIs for 170+ bookable services in Noida.
               </p>
             </div>
 
@@ -48,15 +53,17 @@ export default function About() {
                 <span className="text-white font-medium">AWS ap-south-1</span>
               </div>
             </div>
-          </motion.div>
+          </BlurFade>
 
           {/* Card 2: Full-Stack Development */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="rounded-2xl p-6 flex flex-col justify-between bg-slate-900/60 border border-slate-800 hover:border-signal/50 transition-colors"
+          <BlurFade
+            inView
+            direction="up"
+            offset={12}
+            delay={0.07}
+            duration={0.5}
+            blur="6px"
+            className="rounded-2xl p-6 flex flex-col justify-between bg-slate-900/60 border border-slate-800"
           >
             <div>
               <div className="w-9 h-9 rounded-xl bg-signal/10 border border-signal/30 text-signal flex items-center justify-center mb-4">
@@ -67,8 +74,12 @@ export default function About() {
               </h4>
               <p className="text-slate-300 text-sm leading-relaxed mt-2">
                 I build responsive client applications with{" "}
-                <strong className="text-white font-medium">React &amp; Next.js</strong> backed by reliable{" "}
-                <strong className="text-white font-medium">NestJS</strong> and Express.js APIs.
+                <strong className="text-white font-medium">
+                  React &amp; Next.js
+                </strong>{" "}
+                backed by reliable{" "}
+                <strong className="text-white font-medium">NestJS</strong> and
+                Express.js APIs.
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800 mt-4">
@@ -81,15 +92,17 @@ export default function About() {
                 </span>
               ))}
             </div>
-          </motion.div>
+          </BlurFade>
 
           {/* Card 3: Cloud & CI/CD Pipelines */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: 0.16 }}
-            className="rounded-2xl p-6 flex flex-col justify-between bg-slate-900/60 border border-slate-800 hover:border-signal/50 transition-colors"
+          <BlurFade
+            inView
+            direction="up"
+            offset={12}
+            delay={0.14}
+            duration={0.5}
+            blur="6px"
+            className="rounded-2xl p-6 flex flex-col justify-between bg-slate-900/60 border border-slate-800"
           >
             <div>
               <div className="w-9 h-9 rounded-xl bg-signal/10 border border-signal/30 text-signal flex items-center justify-center mb-4">
@@ -100,7 +113,8 @@ export default function About() {
               </h4>
               <p className="text-slate-300 text-sm leading-relaxed mt-2">
                 Automating delivery cycles using{" "}
-                <strong className="text-white font-medium">Docker</strong> containerization, GitHub Actions, and Jenkins on{" "}
+                <strong className="text-white font-medium">Docker</strong>{" "}
+                containerization, GitHub Actions, and Jenkins on{" "}
                 <strong className="text-white font-medium">AWS EC2</strong>.
               </p>
             </div>
@@ -114,15 +128,17 @@ export default function About() {
                 </span>
               ))}
             </div>
-          </motion.div>
+          </BlurFade>
 
           {/* Card 4: Database Optimization */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: 0.24 }}
-            className="rounded-2xl p-6 flex flex-col justify-between bg-slate-900/60 border border-slate-800 hover:border-signal/50 transition-colors"
+          <BlurFade
+            inView
+            direction="up"
+            offset={12}
+            delay={0.21}
+            duration={0.5}
+            blur="6px"
+            className="rounded-2xl p-6 flex flex-col justify-between bg-slate-900/60 border border-slate-800"
           >
             <div>
               <div className="w-9 h-9 rounded-xl bg-signal/10 border border-signal/30 text-signal flex items-center justify-center mb-4">
@@ -133,7 +149,9 @@ export default function About() {
               </h4>
               <p className="text-slate-300 text-sm leading-relaxed mt-2">
                 Structuring relational models in{" "}
-                <strong className="text-white font-medium">PostgreSQL</strong> with Knex.js &amp; Prisma. Tuning query performance, connection pooling, and indexes.
+                <strong className="text-white font-medium">PostgreSQL</strong>{" "}
+                with Knex.js &amp; Prisma. Tuning query performance, connection
+                pooling, and indexes.
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800 mt-4">
@@ -146,7 +164,7 @@ export default function About() {
                 </span>
               ))}
             </div>
-          </motion.div>
+          </BlurFade>
         </div>
       </div>
     </section>

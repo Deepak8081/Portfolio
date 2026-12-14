@@ -13,6 +13,11 @@ body {
   overflow-x: hidden;
 }
 
+section[id],
+footer[id] {
+  scroll-margin-top: 80px;
+}
+
 body {
   font-family: "Inter", sans-serif;
   -webkit-font-smoothing: antialiased;

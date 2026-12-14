@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRightIcon } from "./Icons";
 import { Bio } from "../data/data";
 import { useToast } from "./Toast";
-import { FiCopy, FiCheck, FiMail } from "react-icons/fi";
+import { FiMail } from "react-icons/fi";
 
 const links = [
   { href: "#about", label: "About" },
@@ -22,48 +22,97 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      // Detect active section
-      const sections = links.map((l) => l.href.substring(1));
-      const scrollPos = window.scrollY + 200;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(sections[i]);
-          return;
-        }
-      }
-      if (window.scrollY < 200) {
+      setScrolled(window.scrollY > 24);
+      if (window.scrollY < 160) {
         setActiveSection("");
       }
     };
 
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const sectionIds = links.map((l) => l.href.substring(1));
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (elements.length === 0) return;
+
+    const visibleMap = new Map();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visibleMap.set(entry.target.id, {
+            isIntersecting: entry.isIntersecting,
+            ratio: entry.intersectionRatio,
+            top: entry.boundingClientRect.top,
+          });
+        });
+
+        if (window.scrollY < 160) {
+          setActiveSection("");
+          return;
+        }
+
+        const visible = Array.from(visibleMap.entries())
+          .filter(([, val]) => val.isIntersecting)
+          .sort((a, b) => Math.abs(a[1].top - 100) - Math.abs(b[1].top - 100));
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0][0]);
+        }
+      },
+      {
+        rootMargin: "-88px 0px -45% 0px",
+        threshold: [0, 0.1, 0.25, 0.5],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleNavClick = (e, href) => {
+    const id = href.replace("#", "");
+    const target = document.getElementById(id);
+    if (target) {
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top, behavior: "smooth" });
+      setOpen(false);
+    }
+  };
+
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(Bio.email);
+    try {
+      navigator.clipboard?.writeText(Bio.email)?.catch?.(() => {});
+    } catch {}
     showToast("Copied " + Bio.email + " to clipboard!");
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-4 md:px-8 py-3 transition-all duration-300">
+    <header className="fixed top-0 inset-x-0 z-50 px-4 md:px-8 py-3">
       <nav
-        className={`max-w-6xl mx-auto rounded-2xl transition-colors flex items-center justify-between px-5 md:px-7 h-14 md:h-16 border ${
+        className={`max-w-6xl mx-auto rounded-2xl transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-between px-5 md:px-7 h-14 md:h-16 border ${
           scrolled
-            ? "bg-slate-900/95 border-slate-800"
-            : "bg-slate-900/80 border-slate-800"
+            ? "bg-[rgba(3,7,18,0.6)] backdrop-blur-md border-white/[0.08]"
+            : "bg-transparent border-transparent"
         }`}
       >
         {/* Brand */}
         <a
           href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           className="group flex items-center gap-2.5 text-sm tracking-tight text-white"
         >
-          <span className="w-8 h-8 rounded-lg bg-base border border-slate-800 group-hover:border-signal/60 flex items-center justify-center font-display font-bold text-signal text-base transition-colors">
+          <span className="w-8 h-8 rounded-lg bg-base border border-slate-800 group-hover:border-signal/60 flex items-center justify-center font-display font-bold text-signal text-base transition-colors duration-200">
             D
           </span>
           <span className="font-display font-semibold tracking-tight">
@@ -79,7 +128,8 @@ export default function Navbar() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className={`px-3 py-1.5 rounded-full transition-colors relative inline-block ${
+                  onClick={(e) => handleNavClick(e, l.href)}
+                  className={`px-3 py-1.5 rounded-full transition-colors duration-200 relative inline-block ${
                     isActive
                       ? "text-signal font-semibold"
                       : "hover:text-white text-slate-300"
@@ -89,7 +139,11 @@ export default function Navbar() {
                     <motion.span
                       layoutId="nav-pill"
                       className="absolute inset-0 bg-signal/15 border border-signal/40 rounded-full -z-10"
-                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
                     />
                   )}
                   {l.label}
@@ -105,12 +159,10 @@ export default function Navbar() {
           <button
             onClick={handleCopyEmail}
             title="Copy email to clipboard"
-            className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-signal border border-slate-800 hover:border-signal/40 bg-base/70 px-3.5 py-2 rounded-full transition-colors"
+            className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-signal border border-slate-800 hover:border-signal/40 bg-base/70 px-3.5 py-2 rounded-full transition-colors duration-200"
           >
             <FiMail className="w-3.5 h-3.5 text-signal" />
-            <span className="hidden lg:inline">
-              Copy Email
-            </span>
+            <span className="hidden lg:inline">Copy Email</span>
           </button>
 
           {/* Resume CTA */}
@@ -118,10 +170,10 @@ export default function Navbar() {
             href={Bio.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[40px] inline-flex items-center gap-1.5 text-xs uppercase tracking-wider bg-signal text-base font-semibold px-4 py-2 rounded-full hover:bg-signal-light transition-colors"
+            className="group min-h-[40px] inline-flex items-center gap-1.5 text-xs uppercase tracking-wider bg-signal text-base font-semibold px-4 py-2 rounded-full hover:bg-signal-light transition-colors duration-200"
           >
             <span>Resume</span>
-            <ArrowUpRightIcon className="w-3.5 h-3.5" />
+            <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
           </a>
 
           {/* Mobile Hamburger Button */}
@@ -131,17 +183,17 @@ export default function Navbar() {
             aria-label="Toggle menu"
           >
             <span
-              className={`block h-0.5 w-4 bg-ink transition-transform ${
+              className={`block h-0.5 w-4 bg-ink transition-transform duration-200 ${
                 open ? "translate-y-2 rotate-45" : ""
               }`}
             />
             <span
-              className={`block h-0.5 w-4 bg-ink transition-opacity ${
+              className={`block h-0.5 w-4 bg-ink transition-opacity duration-200 ${
                 open ? "opacity-0" : ""
               }`}
             />
             <span
-              className={`block h-0.5 w-4 bg-ink transition-transform ${
+              className={`block h-0.5 w-4 bg-ink transition-transform duration-200 ${
                 open ? "-translate-y-2 -rotate-45" : ""
               }`}
             />
@@ -156,16 +208,16 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden mt-2 rounded-2xl border border-slate-800 bg-slate-900"
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden overflow-hidden mt-2 rounded-2xl border border-slate-800 bg-slate-900/95 backdrop-blur-md"
           >
             <ul className="flex flex-col p-4 gap-1.5 text-sm font-medium text-slate-100">
               {links.map((l) => (
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    onClick={() => setOpen(false)}
-                    className="min-h-[44px] flex items-center px-3 rounded-lg text-slate-100 hover:bg-slate-800 hover:text-signal transition-colors"
+                    onClick={(e) => handleNavClick(e, l.href)}
+                    className="min-h-[44px] flex items-center px-3 rounded-lg text-slate-100 hover:bg-slate-800 hover:text-signal transition-colors duration-200"
                   >
                     {l.label}
                   </a>

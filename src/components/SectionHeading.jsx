@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { BlurFade } from "./ui/blur-fade";
 
 export default function SectionHeading({ eyebrow, title }) {
   const cleanLabel = eyebrow
@@ -6,11 +6,12 @@ export default function SectionHeading({ eyebrow, title }) {
     : "";
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1, margin: "-50px" }}
-      transition={{ duration: 0.5 }}
+    <BlurFade
+      inView
+      direction="up"
+      offset={12}
+      duration={0.5}
+      blur="6px"
       className="mb-8 md:mb-10 relative"
     >
       {cleanLabel && (
@@ -21,6 +22,6 @@ export default function SectionHeading({ eyebrow, title }) {
       <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
         {title}
       </h2>
-    </motion.div>
+    </BlurFade>
   );
 }

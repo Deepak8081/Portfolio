@@ -1,3 +1,4 @@
+import { MotionConfig } from "motion/react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -6,9 +7,7 @@ import Experience from "./components/Experience";
 import Education from "./components/Education";
 import Projects from "./components/Projects";
 import Footer from "./components/Footer";
-import CursorGlow from "./components/CursorGlow";
-import ScrollProgress from "./components/ScrollProgress";
-import BackgroundAtmosphere from "./components/BackgroundAtmosphere";
+import { ScrollProgress } from "./components/ui/scroll-progress";
 import ScrollToTop from "./components/ScrollToTop";
 import { ToastProvider } from "./components/Toast";
 
@@ -22,7 +21,8 @@ function NotFoundPage() {
         This page doesn&apos;t exist.
       </h1>
       <p className="text-slate-300 text-sm max-w-md mb-8">
-        The URL you requested could not be found. Return to the portfolio home page to view projects, experience, and contact details.
+        The URL you requested could not be found. Return to the portfolio home
+        page to view projects, experience, and contact details.
       </p>
       <a
         href="/"
@@ -46,23 +46,23 @@ export default function App({ isNotFound = false }) {
   }
 
   return (
-    <ToastProvider>
-      <div className="bg-base min-h-screen text-ink selection:bg-signal selection:text-base relative selection:font-semibold">
-        <BackgroundAtmosphere />
-        <CursorGlow />
-        <ScrollProgress />
-        <ScrollToTop />
-        <Navbar />
-        <main>
-          <Hero />
-          <About />
-          <Skills />
-          <Experience />
-          <Education />
-          <Projects />
-        </main>
-        <Footer />
-      </div>
-    </ToastProvider>
+    <MotionConfig reducedMotion="user">
+      <ToastProvider>
+        <div className="bg-base min-h-screen text-ink selection:bg-signal selection:text-base relative selection:font-semibold">
+          <ScrollProgress />
+          <ScrollToTop />
+          <Navbar />
+          <main>
+            <Hero />
+            <About />
+            <Skills />
+            <Experience />
+            <Education />
+            <Projects />
+          </main>
+          <Footer />
+        </div>
+      </ToastProvider>
+    </MotionConfig>
   );
 }

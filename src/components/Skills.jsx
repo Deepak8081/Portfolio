@@ -1,8 +1,9 @@
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { skills } from "../data/data";
 import SectionHeading from "./SectionHeading";
-import { FiSearch, FiCode, FiCpu, FiDatabase, FiTool, FiCheck } from "react-icons/fi";
+import { BlurFade } from "./ui/blur-fade";
+import { FiSearch, FiCode, FiCpu, FiDatabase, FiTool } from "react-icons/fi";
 
 const categoryIcons = {
   Frontend: FiCode,
@@ -14,6 +15,7 @@ const categoryIcons = {
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const shouldReduceMotion = useReducedMotion();
 
   const categories = ["All", ...skills.map((s) => s.title)];
 
@@ -26,7 +28,7 @@ export default function Skills() {
       .map((group) => {
         if (!searchQuery.trim()) return group;
         const matchingSkills = group.skills.filter((s) =>
-          s.name.toLowerCase().includes(searchQuery.toLowerCase().trim()),
+          s.name.toLowerCase().includes(searchQuery.toLowerCase().trim())
         );
         return {
           ...group,
@@ -42,10 +44,7 @@ export default function Skills() {
       className="py-12 md:py-16 px-6 md:px-10 bg-surface/30 border-y border-slate-800 relative"
     >
       <div className="max-w-6xl mx-auto">
-        <SectionHeading
-          eyebrow="Tech Stack"
-          title="Tools & Technologies"
-        />
+        <SectionHeading eyebrow="Tech Stack" title="Tools & Technologies" />
 
         {/* Filter Controls: Category Pills & Real-time Search Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
@@ -55,7 +54,7 @@ export default function Skills() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-medium transition-colors ${
+                className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-medium transition-colors duration-200 ${
                   activeCategory === cat
                     ? "bg-signal text-slate-950 font-semibold"
                     : "text-slate-300 hover:text-white hover:bg-slate-800/60"
@@ -74,7 +73,7 @@ export default function Skills() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search e.g. Docker, NestJS..."
-              className="w-full min-h-[40px] bg-slate-900/60 border border-slate-800 focus:border-signal rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none transition-colors"
+              className="w-full min-h-[40px] bg-slate-900/60 border border-slate-800 focus:border-signal rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none transition-colors duration-200"
             />
             {searchQuery && (
               <button
@@ -90,18 +89,19 @@ export default function Skills() {
         {/* Skills Groups Grid */}
         <div className="grid md:grid-cols-2 gap-6">
           <AnimatePresence mode="popLayout">
-            {filteredGroups.map((group) => {
+            {filteredGroups.map((group, groupIdx) => {
               const IconComp = categoryIcons[group.title] || FiCode;
 
               return (
-                <motion.div
+                <BlurFade
                   key={group.title}
-                  layout
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.3 }}
-                  className="rounded-2xl p-6 border border-slate-800 bg-slate-900/60 flex flex-col justify-between"
+                  inView
+                  direction="up"
+                  offset={12}
+                  delay={groupIdx * 0.07}
+                  duration={0.5}
+                  blur="6px"
+                  className="rounded-2xl p-6 border border-slate-800 hover:border-cyan-400/40 bg-slate-900/60 flex flex-col justify-between transition-colors duration-200"
                 >
                   <div>
                     {/* Header with Icon and Count */}
@@ -121,17 +121,34 @@ export default function Skills() {
 
                     {/* Skills Badges Grid */}
                     <div className="flex flex-wrap gap-2.5">
-                      {group.skills.map((s) => (
-                        <div
+                      {group.skills.map((s, chipIdx) => (
+                        <motion.div
                           key={s.name}
-                          className="flex items-center gap-2.5 border border-slate-800 bg-base/60 hover:border-signal/50 rounded-xl pl-2 pr-3 py-1.5 transition-colors cursor-default"
+                          initial={
+                            shouldReduceMotion
+                              ? false
+                              : { opacity: 0, y: 8 }
+                          }
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.1 }}
+                          transition={{
+                            duration: 0.35,
+                            delay: groupIdx * 0.07 + chipIdx * 0.03,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="group/chip flex items-center gap-2.5 border border-slate-800 bg-base/60 hover:border-cyan-400/40 rounded-xl pl-2 pr-3 py-1.5 transition-colors duration-200 cursor-default"
                         >
                           <span className="flex items-center justify-center w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 p-1 shrink-0">
                             <img
                               src={s.image}
                               alt={s.name}
-                              className={`w-3.5 h-3.5 object-contain ${
-                                ["Express.js", "GitHub", "Next.js", "Prisma"].includes(s.name)
+                              className={`w-3.5 h-3.5 object-contain opacity-70 group-hover/chip:opacity-100 transition-opacity duration-200 ${
+                                [
+                                  "Express.js",
+                                  "GitHub",
+                                  "Next.js",
+                                  "Prisma",
+                                ].includes(s.name)
                                   ? "invert"
                                   : ""
                               }`}
@@ -141,11 +158,11 @@ export default function Skills() {
                           <span className="font-mono text-xs text-slate-200 font-medium">
                             {s.name}
                           </span>
-                        </div>
+                        </motion.div>
                       ))}
                     </div>
                   </div>
-                </motion.div>
+                </BlurFade>
               );
             })}
           </AnimatePresence>
@@ -153,7 +170,7 @@ export default function Skills() {
 
         {filteredGroups.length === 0 && (
           <div className="text-center py-16 text-muted font-mono text-xs">
-            No technologies found matching "{searchQuery}".
+            No technologies found matching &quot;{searchQuery}&quot;.
           </div>
         )}
       </div>

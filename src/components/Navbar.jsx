@@ -95,11 +95,11 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-4 md:px-8 py-3">
+    <header className="fixed top-0 inset-x-0 z-50 px-4 md:px-8 py-3 pointer-events-none bg-transparent border-0 shadow-none">
       <nav
-        className={`max-w-6xl mx-auto rounded-2xl transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-between px-5 md:px-7 h-14 md:h-16 border ${
+        className={`pointer-events-auto max-w-6xl mx-auto rounded-2xl transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-between px-5 md:px-7 h-14 md:h-16 border ${
           scrolled
-            ? "bg-[rgba(3,7,18,0.6)] backdrop-blur-md border-white/[0.08]"
+            ? "bg-[rgba(3,7,18,0.6)] backdrop-blur-[12px] border-white/[0.08]"
             : "bg-transparent border-transparent"
         }`}
       >
@@ -209,7 +209,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden mt-2 rounded-2xl border border-slate-800 bg-slate-900/95 backdrop-blur-md"
+            className="pointer-events-auto md:hidden overflow-hidden mt-2 rounded-2xl border border-slate-800 bg-slate-900/95 backdrop-blur-md"
           >
             <ul className="flex flex-col p-4 gap-1.5 text-sm font-medium text-slate-100">
               {links.map((l) => (

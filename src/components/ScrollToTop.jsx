@@ -7,8 +7,14 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setVisible(window.scrollY > 400);
+      const hero = document.getElementById("top");
+      if (hero) {
+        setVisible(hero.getBoundingClientRect().bottom <= 0);
+      } else {
+        setVisible(window.scrollY > 600);
+      }
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -27,7 +33,7 @@ export default function ScrollToTop() {
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-full glass-panel flex items-center justify-center text-ink hover:text-signal hover:border-signal/50 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-black/40"
+          className="fixed bottom-6 right-4 z-40 w-10 h-10 rounded-full glass-panel flex items-center justify-center text-ink hover:text-signal hover:border-signal/50 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-black/40"
         >
           <FiArrowUp className="w-4 h-4" />
         </motion.button>

@@ -3,15 +3,16 @@ import { motion, AnimatePresence } from "motion/react";
 import { FiArrowUp } from "react-icons/fi";
 
 export default function ScrollToTop() {
-  const [visible, setVisible] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const hero = document.getElementById("top");
       if (hero) {
-        setVisible(hero.getBoundingClientRect().bottom <= 0);
+        setPastHero(hero.getBoundingClientRect().bottom <= 0);
       } else {
-        setVisible(window.scrollY > 600);
+        setPastHero(window.scrollY > 600);
       }
     };
     handleScroll();
@@ -19,9 +20,26 @@ export default function ScrollToTop() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setFooterVisible(entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const visible = pastHero && !footerVisible;
 
   return (
     <AnimatePresence>

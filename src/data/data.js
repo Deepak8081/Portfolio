@@ -311,7 +311,7 @@ export const projects = [
     badge: "Full Stack Scripture Portal & CMS",
     metrics: "Full Stack • Custom Admin Panel • REST APIs • 4 Vedas",
     description:
-      "Online library of the 4 Vedas and related scriptures. I built the mantra reader (Devanagari, IAST transliteration, word-by-word padapatha, translations), the REST APIs, and an admin panel to upload and organise scriptures.",
+      "Online library of the 4 Vedas and related scriptures. I built it end to end: the mantra reader (Devanagari, IAST transliteration, word-by-word padapatha, translations), the REST APIs, and an admin panel to upload and organise scriptures.",
     image: vedaImg,
     tags: [
       "React 19",
@@ -334,7 +334,7 @@ export const projects = [
     badge: "Live Spiritual Commerce",
     metrics: "Next.js • Online Puja & Chadhava • Tirth Prasad Delivery",
     description:
-      "Puja, Chadhava and Prasad booking site for temples like Kashi Vishwanath and Ayodhya. I built the multi-step booking flow (devotee and gotra details, packages, add-ons, cart) in Next.js and Tailwind CSS.",
+      "Puja, Chadhava and Prasad booking site for temples like Kashi Vishwanath and Ayodhya. I built the whole site end to end in Next.js and Tailwind CSS, including the multi-step booking flow (devotee and gotra details, packages, add-ons, cart).",
     image: vedatirthImg,
     tags: [
       "Next.js",

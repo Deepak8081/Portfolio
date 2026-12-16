@@ -44,7 +44,7 @@ export const stats = [
   { label: "Years Experience", number: 1.5, decimals: 1, suffix: "+" },
   { label: "Bookable Services", number: 170, decimals: 0, suffix: "+" },
   { label: "Projects Built", number: 11, decimals: 0, suffix: "" },
-  { label: "Roles Held", number: 4, decimals: 0, suffix: "" },
+  { label: "Live Projects", number: 6, decimals: 0, suffix: "" },
 ];
 
 export const skills = [
@@ -60,6 +60,11 @@ export const skills = [
         name: "Next.js",
         image:
           "https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg",
+      },
+      {
+        name: "TypeScript",
+        image:
+          "https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg",
       },
       {
         name: "HTML",
@@ -150,16 +155,6 @@ export const skills = [
         image:
           "https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg",
       },
-      {
-        name: "VS Code",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg",
-      },
-      {
-        name: "Postman",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/postman/postman-original.svg",
-      },
     ],
   },
   {
@@ -196,7 +191,7 @@ export const experiences = [
     company: "Moyo International",
     date: "Nov 2025 – Present",
     highlights: [
-      "Built the MOYO hyper-local platform supporting 170+ bookable services across Noida.",
+      "Building MOYO, a hyper-local home services platform in Noida — customer app, vendor app, and booking APIs.",
       "Developed the Operations Admin Panel & CRM for real-time booking dispatch, vendor KYC, and role-based access.",
       "Automated deployments with Docker and CI/CD (GitHub Actions, Jenkins) on AWS EC2/S3.",
       "Modeled PostgreSQL schemas with Knex.js and Prisma for booking workflows, and added Redis caching.",
@@ -272,7 +267,7 @@ export const projects = [
     badge: "Production Flagship",
     metrics: "170+ Bookable Services • Custom Admin Panel & CRM • 3 Microservices • AWS EC2",
     description:
-      "A production-grade, hyper-local service platform powering 170+ bookable services across Noida. Designed and built the customer-facing portal, vendor portals, and an Operations Admin Panel & CRM for staff to monitor bookings, manage vendor dispatch, view analytics, and control access permissions. The backend is split into 3 microservices (NestJS booking engine + Node.js/Express.js services) connected to PostgreSQL via Knex.js & Prisma, cached with Redis, and deployed on AWS EC2 with Docker.",
+      "A hyper-local service platform powering 170+ bookable services across Noida. Designed and built the customer-facing portal, vendor portals, and an Operations Admin Panel & CRM for staff to monitor bookings, manage vendor dispatch, view analytics, and control access permissions. The backend is split into 3 microservices (NestJS booking engine + Node.js/Express.js services) connected to PostgreSQL via Knex.js & Prisma, cached with Redis, and deployed on AWS EC2 with Docker.",
     image: moyoImg,
     tags: [
       "React",
@@ -284,7 +279,6 @@ export const projects = [
       "AWS",
       "Redis",
     ],
-    github: "https://github.com/Deepak8081",
   },
   {
     id: 1,
@@ -295,7 +289,7 @@ export const projects = [
     badge: "Corporate Multi-Vertical Portal",
     metrics: "6 Business Verticals • 8 Service Streams • PDF Viewer",
     description:
-      "An enterprise multi-page corporate ecosystem platform engineered with React 19, Tailwind CSS v4, and React Router v7 for JVS. Features 6 distinct business verticals (Versatile Academy, JVS Tech, Jyoora Events, VexoBiz, Career Placements, Signature Stays), 8 service streams, interactive brochure PDF viewer modal, cyber particle canvas, dynamic venture/service detail routes, and leadership profiles.",
+      "Multi-page company website for JVS covering 6 business verticals. I built the dynamic venture and service detail routes and an in-page brochure PDF viewer, using React 19, React Router v7 and Tailwind CSS v4.",
     image: jvsImg,
     tags: [
       "React 19",
@@ -317,7 +311,7 @@ export const projects = [
     badge: "Full Stack Scripture Portal & CMS",
     metrics: "Full Stack • Custom Admin Panel • REST APIs • 4 Vedas",
     description:
-      "A comprehensive full-stack digital research portal and scripture archive dedicated to ancient Vedic knowledge systems. Designed and developed end-to-end including the high-performance client portal, scalable backend REST APIs, and a custom Admin Panel for scripture ingestion, category management, chapter curation, and content moderation. Features structured taxonomy of all 4 canonical Vedas, interactive Mantra Reader with Devanagari & IAST transliteration, word-by-word padapatha, and multilingual translations.",
+      "Online library of the 4 Vedas and related scriptures. I built the mantra reader (Devanagari, IAST transliteration, word-by-word padapatha, translations), the REST APIs, and an admin panel to upload and organise scriptures.",
     image: vedaImg,
     tags: [
       "React 19",
@@ -340,7 +334,7 @@ export const projects = [
     badge: "Live Spiritual Commerce",
     metrics: "Next.js • Online Puja & Chadhava • Tirth Prasad Delivery",
     description:
-      "A full-stack spiritual commerce and Vedic puja booking platform enabling devotees to book Gotra Sankalp pujas, Chadhava offerings, and authentic Mahaprasad delivery from sacred temples including Kashi Vishwanath, Ayodhya Ram Lalla, and Vrindavan Banke Bihari. Built with Next.js, Tailwind CSS, and responsive booking workflows.",
+      "Puja, Chadhava and Prasad booking site for temples like Kashi Vishwanath and Ayodhya. I built the multi-step booking flow (devotee and gotra details, packages, add-ons, cart) in Next.js and Tailwind CSS.",
     image: vedatirthImg,
     tags: [
       "Next.js",
@@ -350,7 +344,6 @@ export const projects = [
       "E-Commerce",
       "SEO",
     ],
-    github: "https://github.com/Deepak8081",
     webapp: "https://veda-puja-booking-spuu.vercel.app/",
   },
   {
@@ -376,7 +369,7 @@ export const projects = [
     badge: "Live Client Site",
     metrics: "High Traffic • Dynamic Media • SEO Optimized",
     description:
-      "A modern, responsive platform sharing spiritual events, live updates, and information about Bageshwar Dham — event schedules, media galleries, and contact information with fast, dynamic content management.",
+      "Website for Bageshwar Dham with event schedules, live updates and media galleries, with content the team can update without code changes.",
     image: bageshwardhaamImg,
     tags: ["React", "Shadcn UI", "Tailwind CSS", "Node.js", "MongoDB"],
     webapp: "https://bageshwardhaam.co.in/",

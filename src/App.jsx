@@ -54,11 +54,11 @@ export default function App({ isNotFound = false }) {
           <Navbar />
           <main>
             <Hero />
+            <Projects />
+            <Experience />
             <About />
             <Skills />
-            <Experience />
             <Education />
-            <Projects />
           </main>
           <Footer />
         </div>

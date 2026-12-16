@@ -114,9 +114,6 @@ export default function Skills() {
                           {group.title}
                         </h3>
                       </div>
-                      <span className="text-xs text-signal">
-                        {group.skills.length} skills
-                      </span>
                     </div>
 
                     {/* Skills Badges Grid */}

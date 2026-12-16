@@ -108,19 +108,13 @@ export default function Projects() {
                     </div>
 
                     <p className="text-slate-300 text-sm leading-relaxed mb-5">
-                      A production hyper-local service platform powering{" "}
-                      <strong className="text-white font-medium">
-                        170+ bookable services
-                      </strong>{" "}
-                      across Noida. Built the customer portals, vendor systems,
-                      and a dedicated{" "}
+                      A live hyper-local home services platform in Noida. I
+                      built the customer and vendor apps and the{" "}
                       <strong className="text-white font-medium">
                         Operations Admin Panel &amp; CRM
                       </strong>{" "}
-                      for real-time dispatch, vendor management, and analytics.
-                      Backend split into 3 microservices with NestJS &amp;
-                      Express.js, PostgreSQL with Prisma &amp; Knex.js, and
-                      automated Docker pipelines on AWS EC2.
+                      that staff use for booking dispatch, vendor KYC and
+                      reports.
                     </p>
 
                     {/* Architecture Checklist */}
@@ -170,16 +164,16 @@ export default function Projects() {
                         href={moyoProject.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full sm:w-auto min-h-[40px] justify-center inline-flex items-center gap-2 text-xs uppercase tracking-wider px-5 py-2.5 rounded-full bg-signal text-base font-semibold hover:bg-signal-light transition-all duration-200 group-hover:-translate-y-1"
+                        className="w-full sm:w-auto min-h-[40px] justify-center inline-flex items-center gap-2 text-xs uppercase tracking-wider font-medium px-4 py-2.5 rounded-full border border-slate-800 hover:border-signal/50 text-slate-200 hover:text-signal transition-all duration-200"
                       >
-                        <GithubIcon className="w-4 h-4" /> GitHub Profile
+                        <GithubIcon className="w-4 h-4" /> Source Code
                       </a>
                     )}
                     <button
                       onClick={() => setSelectedProject(moyoProject)}
-                      className="w-full sm:w-auto min-h-[40px] justify-center inline-flex items-center gap-2 text-xs uppercase tracking-wider font-medium px-4 py-2.5 rounded-full border border-slate-800 hover:border-signal/50 text-slate-200 hover:text-signal transition-all duration-200 group-hover:-translate-y-1"
+                      className="w-full sm:w-auto min-h-[40px] justify-center inline-flex items-center gap-2 text-xs uppercase tracking-wider px-5 py-2.5 rounded-full bg-signal text-base font-semibold hover:bg-signal-light transition-all duration-200"
                     >
-                      Quick Specs
+                      View Project Details <ArrowRightIcon className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -226,10 +220,10 @@ export default function Projects() {
                       {/* Card Content */}
                       <div className="p-5">
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <span className="text-xs font-medium text-signal bg-signal/10 px-2.5 py-0.5 rounded border border-signal/30">
+                          <span className="min-w-0 truncate text-xs font-medium text-signal bg-signal/10 px-2.5 py-0.5 rounded border border-signal/30">
                             {p.badge || p.category}
                           </span>
-                          <span className="text-xs text-slate-400">
+                          <span className="shrink-0 whitespace-nowrap text-xs text-slate-400">
                             {p.date}
                           </span>
                         </div>

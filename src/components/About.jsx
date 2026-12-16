@@ -35,14 +35,14 @@ export default function About() {
                 <strong className="text-white font-medium">
                   Admin Panel &amp; CRM
                 </strong>
-                , and booking APIs for 170+ bookable services in Noida.
+                , and booking APIs for MOYO in Noida.
               </p>
             </div>
 
             <div className="pt-4 border-t border-slate-800 mt-4 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Services:</span>
-                <span className="text-signal font-semibold">170+ Bookable</span>
+                <span className="text-slate-400">Apps:</span>
+                <span className="text-signal font-semibold">Customer, Vendor &amp; Admin</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-slate-400">Backend:</span>

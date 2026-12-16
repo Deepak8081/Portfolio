@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://deepak-portfolio.vercel.app/sitemap.xml
+Sitemap: https://portfolio-deepak8081s-projects.vercel.app/sitemap.xml

@@ -9,8 +9,6 @@ import bageshwardhaamImg from "../assets/projects/BageshwarDham.png";
 import jobportalImg from "../assets/projects/jobportal.png";
 import lms from "../assets/projects/learning.png";
 import wanderlust from "../assets/projects/wanderlust.png";
-import todo from "../assets/projects/todo.png";
-import wheather from "../assets/projects/wheather.png";
 
 export const Bio = {
   name: "Deepak",
@@ -415,36 +413,5 @@ export const projects = [
     image: wanderlust,
     tags: ["HTML", "CSS", "Bootstrap", "MongoDB", "Node.js"],
     github: "https://github.com/Deepak8081/Wanderlust",
-  },
-  {
-    id: 8,
-    title: "Weather App",
-    date: "Mar 2024 – Apr 2024",
-    category: "frontend",
-    featured: false,
-    badge: "Live Forecast API",
-    metrics: "Global Search & Realtime Telemetry",
-    description:
-      "A sleek weather application providing real-time updates and forecasts worldwide, built with React for a dynamic experience and Material UI for a polished, responsive interface.",
-    image: wheather,
-    tags: ["React", "Material UI", "NodeMailer"],
-    github: "https://github.com/Deepak8081/weather_app",
-    webapp: "https://weather-2u9p6yl8v-deepak8081s-projects.vercel.app",
-  },
-  {
-    id: 9,
-    title: "Todo Web App",
-    date: "Jun 2024",
-    category: "frontend",
-    featured: false,
-    badge: "Productivity",
-    metrics: "Local Storage & Quick Tasks",
-    description:
-      "A dynamic todo app with a sidebar to view, create, edit, and delete tasks — built for effortless day-to-day task management.",
-    image: todo,
-    tags: ["React", "Local Storage", "CSS"],
-    github:
-      "https://github.com/Deepak8081/reactJS_todoList/tree/main/reactJs_todoList-main",
-    webapp: "https://react-todo-app-deepak8081s-projects.vercel.app/",
   },
 ];

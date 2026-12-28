@@ -342,7 +342,7 @@ export const projects = [
       "E-Commerce",
       "SEO",
     ],
-    webapp: "https://veda-puja-booking-spuu.vercel.app/",
+    webapp: "https://tirth.vedastructure.com/",
   },
   {
     id: 3,

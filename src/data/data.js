@@ -325,11 +325,11 @@ export const projects = [
   },
   {
     id: 10,
-    title: "VedaTirth Seva — Puja & Prasad Booking",
+    title: "VedaTirth Seva — Puja, Prasad Booking & Admin Panel",
     date: "Dec 2026",
     category: "fullstack",
     featured: true,
-    badge: "Live Spiritual Commerce",
+    badge: "Full Stack Booking Platform & Admin",
     metrics: "Next.js • Node.js & Express • Prisma & PostgreSQL • Admin Panel",
     description:
       "Full-stack Puja, Chadhava, and Prasad booking platform for sacred temples including Kashi Vishwanath and Ayodhya. Built the storefront and multi-step booking flow (devotee and gotra details, packages, add-ons, cart, order tracking) in Next.js, Tailwind CSS, shadcn/ui, and Framer Motion, plus a dedicated admin panel to upload and manage pujas, packages, prasad items, and bookings, backed by Node.js, Express.js, Prisma, and PostgreSQL APIs.",

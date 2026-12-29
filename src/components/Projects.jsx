@@ -6,7 +6,7 @@ import { MagicCard } from "./ui/magic-card";
 import { BlurFade } from "./ui/blur-fade";
 import { ImageWithSkeleton } from "./ui/image-with-skeleton";
 import { GithubIcon, ExternalIcon, ArrowRightIcon } from "./Icons";
-import { FiX, FiCheck } from "react-icons/fi";
+import { FiX, FiCheck, FiChevronDown } from "react-icons/fi";
 
 function ProjectThumbnail({ src, alt }) {
   const [isTall, setIsTall] = useState(false);
@@ -33,6 +33,7 @@ function ProjectThumbnail({ src, alt }) {
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showOtherProjects, setShowOtherProjects] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   const moyoProject = projects.find((p) => p.id === 0);
@@ -299,37 +300,66 @@ export default function Projects() {
           </div>
         )}
 
-        {/* Other Projects & Utility Archive */}
+        {/* Expandable Other Projects & Utility Archive Accordion */}
         {archivedProjects.length > 0 && (
           <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden">
-            <div className="px-5 sm:px-6 py-4">
-              <h3 className="font-display text-base sm:text-lg font-bold text-white">
-                Other Projects &amp; Utility Archive
-              </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
-                {archivedProjects.length} additional full-stack, automation &amp;
-                frontend builds (JVS, Automation Bot, WhatsApp CRM, Grano,
-                Wanderlust)
-              </p>
-            </div>
+            <button
+              onClick={() => setShowOtherProjects((prev) => !prev)}
+              aria-expanded={showOtherProjects}
+              className="w-full min-h-[56px] flex items-center justify-between gap-4 px-5 sm:px-6 py-4 text-left hover:bg-white/[0.04] transition-colors duration-200 cursor-pointer"
+            >
+              <div>
+                <h3 className="font-display text-base sm:text-lg font-bold text-white">
+                  Other Projects &amp; Utility Archive
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  {archivedProjects.length} additional full-stack, automation &amp;
+                  frontend builds (JVS, Automation Bot, WhatsApp CRM, Grano,
+                  Wanderlust)
+                </p>
+              </div>
+              <span className="min-h-[40px] inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-slate-950 bg-signal px-4 py-2 rounded-full shrink-0">
+                <span>
+                  {showOtherProjects
+                    ? "Hide All"
+                    : `View All (${archivedProjects.length})`}
+                </span>
+                <FiChevronDown
+                  className={`w-4 h-4 transition-transform duration-300 ${
+                    showOtherProjects ? "rotate-180" : ""
+                  }`}
+                />
+              </span>
+            </button>
 
-            <div className="border-t border-slate-800">
-              <div className="p-5 sm:p-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {archivedProjects.map((p, idx) => (
-                  <motion.div
-                    key={p.id}
-                    initial={
-                      shouldReduceMotion ? false : { opacity: 0, y: 10 }
-                    }
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.1 }}
-                    transition={{
-                      duration: 0.35,
-                      delay: idx * 0.05,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="group/archive rounded-xl border border-slate-800 bg-base/60 p-4 flex flex-col justify-between hover:bg-white/[0.04] hover:border-signal/40 transition-colors duration-200"
-                  >
+            <AnimatePresence initial={false}>
+              {showOtherProjects && (
+                <motion.div
+                  initial={
+                    shouldReduceMotion ? false : { height: 0, opacity: 0 }
+                  }
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={
+                    shouldReduceMotion ? undefined : { height: 0, opacity: 0 }
+                  }
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden border-t border-slate-800"
+                >
+                  <div className="p-5 sm:p-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {archivedProjects.map((p, idx) => (
+                      <motion.div
+                        key={p.id}
+                        initial={
+                          shouldReduceMotion ? false : { opacity: 0, y: 10 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.35,
+                          delay: idx * 0.05,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="group/archive rounded-xl border border-slate-800 bg-base/60 p-4 flex flex-col justify-between hover:bg-white/[0.04] hover:border-signal/40 transition-colors duration-200"
+                      >
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <span className="text-[11px] font-medium text-signal bg-signal/10 px-2 py-0.5 rounded border border-signal/30">
@@ -378,10 +408,12 @@ export default function Projects() {
                             <ArrowRightIcon className="w-3 h-3 transition-transform duration-200 group-hover/archive:translate-x-1" />
                           </button>
                         </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         )}
       </div>

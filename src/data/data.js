@@ -42,7 +42,7 @@ export const stats = [
   { label: "Years Experience", number: 1.5, decimals: 1, suffix: "+" },
   { label: "Bookable Services", number: 170, decimals: 0, suffix: "+" },
   { label: "Projects Built", number: 15, decimals: 0, suffix: "+" },
-  { label: "Live Projects", number: 6, decimals: 0, suffix: "" },
+  { label: "Live Projects", number: 10, decimals: 0, suffix: "+" },
 ];
 
 export const skills = [

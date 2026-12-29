@@ -613,19 +613,19 @@ export const projects = [
   },
   {
     id: 13,
-    title: "Grano Foods & Infra — Corporate Web Platform",
+    title: "Grano Foods, Grano Infra & GreenWorld NCR",
     date: "2025",
     category: "frontend",
     featured: false,
-    badge: "Corporate & Brand Sites",
-    metrics: "React 19 • Tailwind CSS v4 • Framer Motion • Swiper",
+    badge: "Live Client Sites",
+    metrics: "React 19 • Tailwind CSS v4 • Framer Motion • Live",
     description:
-      "Multi-page corporate websites built for Grano Foods and Grano Infra with React 19, React Router v7, and Tailwind CSS v4, including Framer Motion animations, Swiper carousels, and EmailJS contact forms.",
+      "Multi-page corporate and real estate/infra websites built for Grano Foods, Grano Infra (granoinfra.com), and GreenWorld NCR (greenworldncr.com) with React 19, React Router v7, and Tailwind CSS v4, including Framer Motion animations, Swiper carousels, and EmailJS contact forms.",
     details: [
       {
-        heading: "Key Features",
+        heading: "Live Platforms & Features",
         items: [
-          "Separate corporate and portfolio web builds for Grano Foods and Grano Infra with dedicated service, project, and company pages.",
+          "Delivered separate corporate and showcase websites for Grano Foods, Grano Infra (https://granoinfra.com/), and GreenWorld NCR (https://greenworldncr.com/).",
           "Built with React 19, React Router v7, Tailwind CSS v4, Framer Motion, Swiper carousels, and EmailJS inquiry forms.",
         ],
       },
@@ -639,6 +639,7 @@ export const projects = [
       "EmailJS",
       "Vite",
     ],
+    webapp: "https://granoinfra.com/",
   },
   {
     id: 14,

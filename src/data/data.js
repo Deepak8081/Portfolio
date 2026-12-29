@@ -41,7 +41,7 @@ export const Bio = {
 export const stats = [
   { label: "Years Experience", number: 1.5, decimals: 1, suffix: "+" },
   { label: "Bookable Services", number: 170, decimals: 0, suffix: "+" },
-  { label: "Projects Built", number: 12, decimals: 0, suffix: "+" },
+  { label: "Projects Built", number: 15, decimals: 0, suffix: "+" },
   { label: "Live Projects", number: 6, decimals: 0, suffix: "" },
 ];
 
@@ -319,6 +319,22 @@ export const projects = [
     metrics: "Full Stack • Custom Admin Panel • REST APIs • 4 Vedas",
     description:
       "Online library of the 4 Vedas and related scriptures. I built the mantra reader (Devanagari, IAST transliteration, word-by-word padapatha, translations), the REST APIs, and an admin panel to upload and organise scriptures.",
+    details: [
+      {
+        heading: "Reader & Scripture Features",
+        items: [
+          "Mantra reader with Devanagari script, IAST transliteration, word-by-word padapatha, and translations across the 4 Vedas.",
+          "Clean navigation built with React 19, React Router v7, and Tailwind CSS v4 for fast browsing across chapters and verses.",
+        ],
+      },
+      {
+        heading: "Backend & Admin CMS",
+        items: [
+          "Built REST APIs with Node.js and Express.js to serve structured scripture data.",
+          "Created a custom admin panel so the team can upload, edit, and organise scriptures without touching code.",
+        ],
+      },
+    ],
     image: vedaImg,
     tags: [
       "React 19",
@@ -342,6 +358,22 @@ export const projects = [
     metrics: "Next.js • Node.js & Express • Prisma & PostgreSQL • Admin Panel",
     description:
       "Full-stack Puja, Chadhava, and Prasad booking platform for sacred temples including Kashi Vishwanath and Ayodhya. Built the storefront and multi-step booking flow (devotee and gotra details, packages, add-ons, cart, order tracking) in Next.js, Tailwind CSS, shadcn/ui, and Framer Motion, plus a dedicated admin panel to upload and manage pujas, packages, prasad items, and bookings, backed by Node.js, Express.js, Prisma, and PostgreSQL APIs.",
+    details: [
+      {
+        heading: "Storefront & Booking Flow",
+        items: [
+          "Built with Next.js, Tailwind CSS, shadcn/ui, and Framer Motion for temple services at Kashi Vishwanath and Ayodhya.",
+          "Multi-step booking flow covering devotee and gotra details, puja packages, add-ons, cart, and order tracking.",
+        ],
+      },
+      {
+        heading: "Admin Panel & Backend",
+        items: [
+          "Dedicated admin panel to upload and manage pujas, packages, prasad items, and customer bookings.",
+          "Backed by Node.js and Express.js APIs with Prisma ORM and PostgreSQL.",
+        ],
+      },
+    ],
     image: vedatirthImg,
     tags: [
       "Next.js",
@@ -368,6 +400,22 @@ export const projects = [
     metrics: "Recruiter & Candidate Portals",
     description:
       "A platform connecting job seekers with employers — profile creation, job search and applications, application tracking, job postings, and candidate communication management.",
+    details: [
+      {
+        heading: "Candidate & Recruiter Workflows",
+        items: [
+          "Job seekers can build profiles, search openings, apply to roles, and track application status.",
+          "Recruiters can publish job listings, review applicants, and manage candidate communication.",
+        ],
+      },
+      {
+        heading: "Tech Stack",
+        items: [
+          "Frontend built with React, Shadcn UI, and Tailwind CSS.",
+          "Backend REST APIs and data storage powered by Node.js and MongoDB.",
+        ],
+      },
+    ],
     image: jobportalImg,
     tags: ["React", "Shadcn UI", "Tailwind CSS", "Node.js", "MongoDB"],
     github: "https://github.com/Deepak8081/Job_Portal",
@@ -382,6 +430,21 @@ export const projects = [
     metrics: "Course Authoring & Analytics",
     description:
       "A platform for online education and training — course creation and management tools for educators alongside a seamless learning experience for students.",
+    details: [
+      {
+        heading: "Educator & Student Features",
+        items: [
+          "Course authoring and management dashboard for instructors to publish lessons and track progress.",
+          "Clean student portal for browsing courses, watching content, and tracking completion.",
+        ],
+      },
+      {
+        heading: "Tech Stack",
+        items: [
+          "Built with React and Shadcn UI on the frontend, backed by Node.js and MongoDB.",
+        ],
+      },
+    ],
     image: lms,
     tags: ["React", "Shadcn UI", "Node.js", "MongoDB"],
     github: "https://github.com/Deepak8081/Learning-Management-System-",
@@ -396,6 +459,22 @@ export const projects = [
     metrics: "Internal Network • Real-time Chat • RBAC",
     description:
       "An internal company management platform for employee operations: real-time chat, attendance tracking, SEO report submissions, and access limited to the office network. Admins assign tasks, generate invoices, and view daily/weekly/monthly performance reports.",
+    details: [
+      {
+        heading: "Employee & Admin Operations",
+        items: [
+          "Real-time internal chat, daily attendance tracking, and SEO report submissions.",
+          "Admin tools for task assignment, invoice generation, and daily/weekly/monthly performance reports.",
+          "Role-based access restricted to the office network for internal security.",
+        ],
+      },
+      {
+        heading: "Tech Stack",
+        items: [
+          "Built with React, Shadcn UI, and Tailwind CSS on the frontend, and Node.js + MongoDB on the backend.",
+        ],
+      },
+    ],
     image: erpImg,
     tags: ["React", "Shadcn UI", "Tailwind CSS", "Node.js", "MongoDB"],
     github: "https://github.com/Deepak8081/ERP",
@@ -410,6 +489,15 @@ export const projects = [
     metrics: "6 Business Verticals • 8 Service Streams • PDF Viewer",
     description:
       "Multi-page company website for JVS covering 6 business verticals. I built the dynamic venture and service detail routes and an in-page brochure PDF viewer, using React 19, React Router v7 and Tailwind CSS v4.",
+    details: [
+      {
+        heading: "Key Features",
+        items: [
+          "Covers 6 business verticals and 8 service streams with dynamic venture and service detail routes.",
+          "Includes an in-page brochure PDF viewer and responsive layouts built with React 19, React Router v7, Tailwind CSS v4, and Framer Motion.",
+        ],
+      },
+    ],
     image: jvsImg,
     tags: [
       "React 19",
@@ -432,6 +520,21 @@ export const projects = [
     metrics: "High Traffic • Dynamic Media • SEO Optimized",
     description:
       "Website for Bageshwar Dham with event schedules, live updates and media galleries, with content the team can update without code changes.",
+    details: [
+      {
+        heading: "Key Features",
+        items: [
+          "Event schedules, live updates, and media galleries designed for high-traffic visitors.",
+          "Dynamic content management so the team can update schedules and media without code changes.",
+        ],
+      },
+      {
+        heading: "Tech Stack",
+        items: [
+          "Built with React, Shadcn UI, Tailwind CSS, Node.js, and MongoDB.",
+        ],
+      },
+    ],
     image: bageshwardhaamImg,
     tags: ["React", "Shadcn UI", "Tailwind CSS", "Node.js", "MongoDB"],
     webapp: "https://bageshwardhaam.co.in/",
@@ -446,6 +549,22 @@ export const projects = [
     metrics: "Gemini AI • Telegram MTProto • 2-Email Strategy • Cron",
     description:
       "A Node.js tool I built to automate my freelance outreach and job applications. It pulls leads from Reddit, Hacker News, RemoteOK, and Telegram, drafts tailored emails using Gemini and Cloudflare Workers AI, checks MX records and replies via Nodemailer/ImapFlow with a 2-email setup, and exports reports to Excel.",
+    details: [
+      {
+        heading: "Lead Discovery & AI Outreach",
+        items: [
+          "Fetches freelance leads and job postings from Reddit, Hacker News, RemoteOK, and Telegram channels (MTProto).",
+          "Uses Gemini AI with Cloudflare Workers AI fallback to draft personalized emails grounded in verified resume facts.",
+        ],
+      },
+      {
+        heading: "Email Safety & Reporting",
+        items: [
+          "Separates full-time applications and freelance outreach across 2 Gmail accounts with MX validation, bounce tracking, and IMAP reply checks.",
+          "Schedules daily runs via node-cron and exports lead/status reports to Excel using ExcelJS.",
+        ],
+      },
+    ],
     tags: [
       "Node.js",
       "Gemini AI",
@@ -467,6 +586,21 @@ export const projects = [
     metrics: "QR Connect • Bulk Messaging • Prisma • Baileys",
     description:
       "Full-stack WhatsApp bulk messaging and CRM app built with React 19, Tailwind CSS, and Node.js + Prisma. Supports QR-based WhatsApp session connect (@whiskeysockets/baileys), contact and group management, bulk message campaigns, live delivery status tracking, and cloud API settings.",
+    details: [
+      {
+        heading: "Messaging & CRM Features",
+        items: [
+          "QR-code WhatsApp session connect powered by @whiskeysockets/baileys alongside cloud API settings.",
+          "Contact and group management, bulk message campaigns, dashboard overview, and delivery status tracking.",
+        ],
+      },
+      {
+        heading: "Tech Stack",
+        items: [
+          "React 19, Tailwind CSS v4, Axios, and Vite on the frontend; Node.js and Prisma ORM on the backend.",
+        ],
+      },
+    ],
     tags: [
       "React 19",
       "Tailwind CSS v4",
@@ -487,6 +621,15 @@ export const projects = [
     metrics: "React 19 • Tailwind CSS v4 • Framer Motion • Swiper",
     description:
       "Multi-page corporate websites built for Grano Foods and Grano Infra with React 19, React Router v7, and Tailwind CSS v4, including Framer Motion animations, Swiper carousels, and EmailJS contact forms.",
+    details: [
+      {
+        heading: "Key Features",
+        items: [
+          "Separate corporate and portfolio web builds for Grano Foods and Grano Infra with dedicated service, project, and company pages.",
+          "Built with React 19, React Router v7, Tailwind CSS v4, Framer Motion, Swiper carousels, and EmailJS inquiry forms.",
+        ],
+      },
+    ],
     tags: [
       "React 19",
       "Tailwind CSS v4",
@@ -507,6 +650,15 @@ export const projects = [
     metrics: "Property Listings & Reviews",
     description:
       "A full-stack Airbnb-inspired application for listing and booking properties, with user authentication, reviews, and payment gateway integration. Built with MongoDB, Express.js, and Node.js.",
+    details: [
+      {
+        heading: "Key Features",
+        items: [
+          "Property listings, booking flow, user authentication, reviews, and payment gateway integration.",
+          "Built with Node.js, Express.js, MongoDB, HTML, CSS, and Bootstrap.",
+        ],
+      },
+    ],
     image: wanderlust,
     tags: ["HTML", "CSS", "Bootstrap", "MongoDB", "Node.js"],
     github: "https://github.com/Deepak8081/Wanderlust",

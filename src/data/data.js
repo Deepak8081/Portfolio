@@ -744,6 +744,40 @@ export const projects = [
     ],
   },
   {
+    id: 17,
+    title: "Customer & Employee Management Systems — Sinfolix",
+    date: "Nov 2024 – Apr 2025",
+    category: "fullstack",
+    featured: false,
+    badge: "Full Stack Modules",
+    metrics: "React • Node.js • MongoDB • Tailwind CSS",
+    description:
+      "Customer and employee management portals plus responsive landing pages built during my internship at Sinfolix Technologies. Focused on reusable UI components, role-based workflows, and clean REST API integration.",
+    details: [
+      {
+        heading: "Key Features",
+        items: [
+          "Built customer and employee management modules with CRUD workflows, profile tracking, and responsive layouts for mobile and desktop.",
+          "Developed responsive landing pages and reusable frontend/backend modules alongside the engineering team.",
+        ],
+      },
+      {
+        heading: "Tech Stack",
+        items: [
+          "React, Tailwind CSS, JavaScript, Node.js, and MongoDB.",
+        ],
+      },
+    ],
+    tags: [
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "MongoDB",
+      "JavaScript",
+      "REST APIs",
+    ],
+  },
+  {
     id: 7,
     title: "Wanderlust — Travel & Property Booking",
     date: "Jul 2024 – Aug 2024",

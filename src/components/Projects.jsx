@@ -108,13 +108,15 @@ export default function Projects() {
                     </div>
 
                     <p className="text-slate-300 text-sm leading-relaxed mb-5">
-                      A live hyper-local home services platform in Noida. I
-                      built the customer and vendor apps and the{" "}
+                      A live hyper-local home services ecosystem in Noida
+                      powering 170+ services. Built the Next.js/React customer
+                      &amp; provider portals, the{" "}
                       <strong className="text-white font-medium">
                         Operations Admin Panel &amp; CRM
-                      </strong>{" "}
-                      that staff use for booking dispatch, vendor KYC and
-                      reports.
+                      </strong>
+                      , and 3 backend microservices (NestJS &amp; Express.js)
+                      for auth/KYC, real-time bidding, and provider catalog
+                      management.
                     </p>
 
                     {/* Architecture Checklist */}
@@ -122,24 +124,29 @@ export default function Projects() {
                       <div className="flex items-center gap-2">
                         <FiCheck className="w-4 h-4 text-signal shrink-0" />
                         <span>
-                          Custom Admin Panel &amp; Operations CRM with RBAC
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <FiCheck className="w-4 h-4 text-signal shrink-0" />
-                        <span>3 Microservices (NestJS &amp; Express.js)</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <FiCheck className="w-4 h-4 text-signal shrink-0" />
-                        <span>
-                          PostgreSQL schema optimization with Prisma &amp;
-                          Knex.js
+                          Operations Admin Panel &amp; CRM (live dispatch, KYC
+                          &amp; RBAC)
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <FiCheck className="w-4 h-4 text-signal shrink-0" />
                         <span>
-                          Automated Docker &amp; AWS EC2 CI/CD deployment
+                          3 Microservices: Auth/Campaigns, Bidding &amp;
+                          Provider Catalog
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <FiCheck className="w-4 h-4 text-signal shrink-0" />
+                        <span>
+                          PostgreSQL (Prisma &amp; Knex.js) + Redis, BullMQ
+                          queues &amp; rate limiting
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <FiCheck className="w-4 h-4 text-signal shrink-0" />
+                        <span>
+                          Docker &amp; CI/CD (GitHub Actions, Jenkins) on AWS
+                          EC2/S3
                         </span>
                       </div>
                     </div>
@@ -470,6 +477,29 @@ export default function Projects() {
               <div className="space-y-4 text-slate-300 text-sm leading-relaxed mb-6">
                 <p>{selectedProject.description}</p>
               </div>
+
+              {selectedProject.details?.length > 0 && (
+                <div className="space-y-4 mb-6">
+                  {selectedProject.details.map((section) => (
+                    <div
+                      key={section.heading}
+                      className="rounded-2xl bg-base/70 border border-slate-800 p-4 sm:p-5"
+                    >
+                      <h4 className="text-xs uppercase tracking-wider text-signal font-semibold mb-3">
+                        {section.heading}
+                      </h4>
+                      <ul className="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        {section.items.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <FiCheck className="w-4 h-4 text-signal shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* Tech Stack Pills */}
               <div className="mb-8">

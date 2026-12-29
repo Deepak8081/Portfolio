@@ -189,8 +189,8 @@ export const experiences = [
     company: "Moyo International",
     date: "Nov 2025 – Present",
     highlights: [
-      "Building MOYO, a hyper-local home services platform in Noida — customer app, vendor app, and booking APIs.",
-      "Developed the Operations Admin Panel & CRM for real-time booking dispatch, vendor KYC, and role-based access.",
+      "Building MOYO, a hyper-local home services platform in Noida — customer app, provider app, and booking APIs.",
+      "Developed the Operations Admin Panel & CRM for real-time booking dispatch, provider KYC, and role-based access.",
       "Automated deployments with Docker and CI/CD (GitHub Actions, Jenkins) on AWS EC2/S3.",
       "Modeled PostgreSQL schemas with Knex.js and Prisma for booking workflows, and added Redis caching.",
     ],
@@ -265,17 +265,48 @@ export const projects = [
     badge: "Production Flagship",
     metrics: "170+ Bookable Services • Custom Admin Panel & CRM • 3 Microservices • AWS EC2",
     description:
-      "A hyper-local service platform powering 170+ bookable services across Noida. Designed and built the customer-facing portal, vendor portals, and an Operations Admin Panel & CRM for staff to monitor bookings, manage vendor dispatch, view analytics, and control access permissions. The backend is split into 3 microservices (NestJS booking engine + Node.js/Express.js services) connected to PostgreSQL via Knex.js & Prisma, cached with Redis, and deployed on AWS EC2 with Docker.",
+      "A production hyper-local home services ecosystem powering 170+ bookable services across Noida. Architected and built end-to-end across customer/provider web portals, an internal Operations Admin Panel & CRM, and three backend microservices (NestJS & Express.js) backed by PostgreSQL, Redis, and AWS EC2/S3.",
+    details: [
+      {
+        heading: "3-Microservice Backend Architecture",
+        items: [
+          "Auth, Admin & CRM Service (Node.js, Express.js, Knex.js): Handles JWT authentication, granular RBAC permissions, provider onboarding & KYC workflows, referral tracking, media compression, multi-language translations, and BullMQ/Redis-backed push/email campaigns with distributed rate limiting.",
+          "Real-Time Bidding & Dispatch Service (Node.js, Express.js, Redis): Powers live service bidding, real-time booking dispatch, Redis caching & rate limiting, AWS S3 media storage, and OpenTelemetry metrics/tracing.",
+          "Provider & Service Catalog Service (NestJS, TypeScript, Prisma): Manages 170+ bookable service categories, provider availability, and modular APIs covered by Jest unit and e2e tests.",
+        ],
+      },
+      {
+        heading: "Operations Admin Panel, CRM & Web Portals",
+        items: [
+          "Operations Admin Panel & CRM (React, Vite, TanStack Query, Tailwind CSS): Built for internal operations teams to monitor live bookings, dispatch providers, verify KYC documents, manage RBAC roles, and run marketing campaigns.",
+          "Customer & Provider Web Portals (Next.js, React, Tailwind CSS): Responsive service discovery, booking flows, and provider management interfaces.",
+        ],
+      },
+      {
+        heading: "Database, Caching & Cloud DevOps",
+        items: [
+          "Modeled relational PostgreSQL schemas and migrations using Prisma and Knex.js, paired with Redis for caching, BullMQ background job queues, and distributed API rate limiting.",
+          "Containerized services with Docker and automated CI/CD deployments (GitHub Actions & Jenkins) to AWS EC2 and S3.",
+        ],
+      },
+    ],
     image: moyoImg,
     tags: [
       "React",
       "Next.js",
-      "Admin Panel / CRM",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
       "NestJS",
       "PostgreSQL",
-      "Docker",
-      "AWS",
+      "Prisma",
+      "Knex.js",
       "Redis",
+      "BullMQ",
+      "Rate Limiting",
+      "Docker",
+      "AWS EC2/S3",
+      "Admin Panel / CRM",
     ],
   },
   {

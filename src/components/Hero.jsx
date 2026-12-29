@@ -242,8 +242,8 @@ export default function Hero() {
               </strong>{" "}
               building web apps with React, Next.js, Node.js, NestJS, PostgreSQL,
               Docker, and AWS. Currently building MOYO, a hyper-local services
-              platform in Noida: customer app, admin panel &amp; CRM, booking
-              APIs, and backend microservices.
+              platform in Noida: customer app, Operations Admin Panel / CRM,
+              booking APIs, and backend microservices.
             </p>
           </BlurFade>
 

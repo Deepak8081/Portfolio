@@ -219,7 +219,7 @@ export default function Hero() {
           {/* Tech line */}
           <BlurFade direction="up" offset={12} delay={0.35} duration={0.5} blur="6px">
             <p className="text-base sm:text-lg text-slate-300 font-medium mt-2.5">
-              React · Next.js · NestJS · PostgreSQL · AWS
+              React · Next.js · Node.js · NestJS · PostgreSQL · AWS
             </p>
           </BlurFade>
 
@@ -240,9 +240,10 @@ export default function Hero() {
               <strong className="text-white font-semibold">
                 1.5+ years of production experience
               </strong>{" "}
-              building web apps with React, Next.js, NestJS, PostgreSQL, Docker,
-              and AWS. Currently building MOYO, a hyper-local services platform
-              in Noida: customer app, admin panel &amp; CRM, and booking APIs.
+              building web apps with React, Next.js, Node.js, NestJS, PostgreSQL,
+              Docker, and AWS. Currently building MOYO, a hyper-local services
+              platform in Noida: customer app, admin panel &amp; CRM, booking
+              APIs, and backend microservices.
             </p>
           </BlurFade>
 

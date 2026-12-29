@@ -107,15 +107,14 @@ export default function Projects() {
                     </div>
 
                     <p className="text-slate-300 text-sm leading-relaxed mb-5">
-                      A live hyper-local home services ecosystem in Noida
-                      powering 170+ services. Built the Next.js/React customer
-                      &amp; provider portals, the{" "}
+                      A live home services platform in Noida with 170+ bookable
+                      services. I built the Next.js/React customer and provider
+                      portals, the{" "}
                       <strong className="text-white font-medium">
                         Operations Admin Panel &amp; CRM
                       </strong>
                       , and 3 backend microservices (NestJS &amp; Express.js)
-                      for auth/KYC, real-time bidding, and provider catalog
-                      management.
+                      for auth, bidding, and provider management.
                     </p>
 
                     {/* Architecture Checklist */}
@@ -123,8 +122,8 @@ export default function Projects() {
                       <div className="flex items-center gap-2">
                         <FiCheck className="w-4 h-4 text-signal shrink-0" />
                         <span>
-                          Operations Admin Panel &amp; CRM (live dispatch, KYC
-                          &amp; RBAC)
+                          Operations Admin Panel &amp; CRM (bookings, KYC &amp;
+                          RBAC)
                         </span>
                       </div>
                       <div className="flex items-center gap-2">

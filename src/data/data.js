@@ -190,9 +190,9 @@ export const experiences = [
     date: "Nov 2025 – Present",
     highlights: [
       "Building MOYO, a hyper-local home services platform in Noida — customer app, provider app, and booking APIs.",
-      "Developed the Operations Admin Panel & CRM for real-time booking dispatch, provider KYC, and role-based access.",
+      "Developed the Operations Admin Panel & CRM for live booking management, provider KYC verification, and role-based access.",
       "Automated deployments with Docker and CI/CD (GitHub Actions, Jenkins) on AWS EC2/S3.",
-      "Modeled PostgreSQL schemas with Knex.js and Prisma for booking workflows, and added Redis caching.",
+      "Modeled PostgreSQL schemas with Knex.js and Prisma for booking workflows, and added Redis caching and rate limiting.",
     ],
     skills: [
       "React",
@@ -265,28 +265,28 @@ export const projects = [
     badge: "Production Flagship",
     metrics: "170+ Bookable Services • Custom Admin Panel & CRM • 3 Microservices • AWS EC2",
     description:
-      "A production hyper-local home services ecosystem powering 170+ bookable services across Noida. Architected and built end-to-end across customer/provider web portals, an internal Operations Admin Panel & CRM, and three backend microservices (NestJS & Express.js) backed by PostgreSQL, Redis, and AWS EC2/S3.",
+      "A live hyper-local home services platform in Noida with 170+ bookable services. I worked across the customer and provider web portals, the internal Operations Admin Panel & CRM, and three backend microservices (NestJS and Express.js) running on PostgreSQL, Redis, and AWS.",
     details: [
       {
-        heading: "3-Microservice Backend Architecture",
+        heading: "Backend Microservices",
         items: [
-          "Auth, Admin & CRM Service (Node.js, Express.js, Knex.js): Handles JWT authentication, granular RBAC permissions, provider onboarding & KYC workflows, referral tracking, media compression, multi-language translations, and BullMQ/Redis-backed push/email campaigns with distributed rate limiting.",
-          "Real-Time Bidding & Dispatch Service (Node.js, Express.js, Redis): Powers live service bidding, real-time booking dispatch, Redis caching & rate limiting, AWS S3 media storage, and OpenTelemetry metrics/tracing.",
-          "Provider & Service Catalog Service (NestJS, TypeScript, Prisma): Manages 170+ bookable service categories, provider availability, and modular APIs covered by Jest unit and e2e tests.",
+          "Auth, Admin & CRM Service (Node.js, Express.js, Knex.js): Handles JWT login, role-based access control (RBAC), provider onboarding and KYC checks, referrals, image compression, multi-language translations, and BullMQ/Redis-backed push and email campaigns.",
+          "Bidding & Booking Service (Node.js, Express.js, Redis): Runs live service bidding and booking workflows, Redis caching and API rate limiting, AWS S3 file uploads, and OpenTelemetry monitoring.",
+          "Provider & Catalog Service (NestJS, TypeScript, Prisma): Manages 170+ service categories, provider availability, and modular APIs with Jest unit and e2e tests.",
         ],
       },
       {
-        heading: "Operations Admin Panel, CRM & Web Portals",
+        heading: "Admin Panel, CRM & Web Portals",
         items: [
-          "Operations Admin Panel & CRM (React, Vite, TanStack Query, Tailwind CSS): Built for internal operations teams to monitor live bookings, dispatch providers, verify KYC documents, manage RBAC roles, and run marketing campaigns.",
-          "Customer & Provider Web Portals (Next.js, React, Tailwind CSS): Responsive service discovery, booking flows, and provider management interfaces.",
+          "Operations Admin Panel & CRM (React, Vite, TanStack Query, Tailwind CSS): Used by the operations team to track live bookings, assign providers, verify KYC documents, manage staff roles, and run campaigns.",
+          "Customer & Provider Web Portals (Next.js, React, Tailwind CSS): Responsive pages for browsing services, booking slots, and managing provider profiles.",
         ],
       },
       {
-        heading: "Database, Caching & Cloud DevOps",
+        heading: "Database, Redis & Deployment",
         items: [
-          "Modeled relational PostgreSQL schemas and migrations using Prisma and Knex.js, paired with Redis for caching, BullMQ background job queues, and distributed API rate limiting.",
-          "Containerized services with Docker and automated CI/CD deployments (GitHub Actions & Jenkins) to AWS EC2 and S3.",
+          "Set up PostgreSQL schemas and migrations with Prisma and Knex.js, using Redis for caching, BullMQ background queues, and API rate limiting.",
+          "Containerized the services with Docker and automated deployments to AWS EC2 and S3 via GitHub Actions and Jenkins.",
         ],
       },
     ],
@@ -445,7 +445,7 @@ export const projects = [
     badge: "AI & Automation",
     metrics: "Gemini AI • Telegram MTProto • 2-Email Strategy • Cron",
     description:
-      "Production Node.js automation engine built for freelance client outreach and job applications. Aggregates leads from Reddit, Hacker News, RemoteOK, and Telegram channels, generates verified AI-personalized pitches via Gemini & Cloudflare Workers AI with automatic cooldown/fallback, protects sender reputation with a 2-email strategy, MX/bounce verification, and reply detection (Nodemailer + ImapFlow), and exports analytics to Excel.",
+      "A Node.js tool I built to automate my freelance outreach and job applications. It pulls leads from Reddit, Hacker News, RemoteOK, and Telegram, drafts tailored emails using Gemini and Cloudflare Workers AI, checks MX records and replies via Nodemailer/ImapFlow with a 2-email setup, and exports reports to Excel.",
     tags: [
       "Node.js",
       "Gemini AI",
@@ -464,9 +464,9 @@ export const projects = [
     category: "fullstack",
     featured: false,
     badge: "Full Stack Automation",
-    metrics: "React 19 • Node.js • Prisma • Baileys WhatsApp API",
+    metrics: "QR Connect • Bulk Messaging • Prisma • Baileys",
     description:
-      "Full-stack WhatsApp CRM and messaging automation platform built with React 19, Tailwind CSS v4, and Axios on the frontend, paired with a Node.js backend, Prisma ORM, and @whiskeysockets/baileys for automated client messaging, campaign workflows, and contact management.",
+      "Full-stack WhatsApp bulk messaging and CRM app built with React 19, Tailwind CSS, and Node.js + Prisma. Supports QR-based WhatsApp session connect (@whiskeysockets/baileys), contact and group management, bulk message campaigns, live delivery status tracking, and cloud API settings.",
     tags: [
       "React 19",
       "Tailwind CSS v4",
@@ -486,7 +486,7 @@ export const projects = [
     badge: "Corporate & Brand Sites",
     metrics: "React 19 • Tailwind CSS v4 • Framer Motion • Swiper",
     description:
-      "Multi-page corporate and brand websites delivered for Grano Foods and Grano Infra using React 19, React Router v7, and Tailwind CSS v4—featuring smooth Framer Motion transitions, interactive Swiper product/project showcases, and EmailJS-powered client inquiry forms.",
+      "Multi-page corporate websites built for Grano Foods and Grano Infra with React 19, React Router v7, and Tailwind CSS v4, including Framer Motion animations, Swiper carousels, and EmailJS contact forms.",
     tags: [
       "React 19",
       "Tailwind CSS v4",

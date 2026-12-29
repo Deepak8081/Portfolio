@@ -308,8 +308,9 @@ export default function Projects() {
                 Other Projects &amp; Utility Archive
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
-                {archivedProjects.length} additional full-stack &amp; frontend
-                builds (ERP, Wanderlust, Weather, Todo)
+                {archivedProjects.length} additional full-stack, automation &amp;
+                frontend builds (JVS, Automation Bot, WhatsApp CRM, Grano,
+                Wanderlust)
               </p>
             </div>
 
@@ -434,13 +435,15 @@ export default function Projects() {
               )}
 
               {/* Full Image */}
-              <div className="rounded-xl overflow-hidden border border-slate-800 mb-6 bg-base aspect-[16/10]">
-                <ImageWithSkeleton
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
+              {selectedProject.image && (
+                <div className="rounded-xl overflow-hidden border border-slate-800 mb-6 bg-base aspect-[16/10]">
+                  <ImageWithSkeleton
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              )}
 
               <div className="space-y-4 text-slate-300 text-sm leading-relaxed mb-6">
                 <p>{selectedProject.description}</p>

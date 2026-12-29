@@ -313,9 +313,8 @@ export default function Projects() {
                   Other Projects &amp; Utility Archive
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  {archivedProjects.length} additional full-stack, automation &amp;
-                  frontend builds (JVS, Automation Bot, WhatsApp CRM, Grano,
-                  Wanderlust)
+                  {archivedProjects.length} additional full-stack, backend,
+                  automation &amp; frontend builds
                 </p>
               </div>
               <span className="min-h-[40px] inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-slate-950 bg-signal px-4 py-2 rounded-full shrink-0">

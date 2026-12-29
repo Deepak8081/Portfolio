@@ -641,6 +641,109 @@ export const projects = [
     ],
   },
   {
+    id: 14,
+    title: "Probasi Mayer Bazar — E-Commerce Backend API",
+    date: "2026",
+    category: "backend",
+    featured: false,
+    badge: "E-Commerce API",
+    metrics: "Node.js • Express.js • MongoDB • Security & Jest",
+    description:
+      "Security-hardened e-commerce REST API built with Node.js, Express.js, and MongoDB. Supports OTP auth with refresh tokens, cart, wishlist, orders, coupons, payment transactions, referrals, bulk catalog import jobs, region config, and admin audit logs.",
+    details: [
+      {
+        heading: "Core E-Commerce & Admin Modules",
+        items: [
+          "OTP authentication with JWT refresh tokens, user profiles, cart, wishlist, order management, coupons, and payment transaction tracking.",
+          "Includes referral tracking, bulk catalog import jobs, region-based configuration, WhatsApp notification logs, and admin action audit logs.",
+        ],
+      },
+      {
+        heading: "Security & Testing",
+        items: [
+          "Hardened with bcryptjs, helmet, express-rate-limit, express-mongo-sanitize, hpp, and Jest test suites.",
+        ],
+      },
+    ],
+    tags: [
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT / OTP",
+      "Rate Limiting",
+      "Helmet",
+      "Jest",
+    ],
+  },
+  {
+    id: 15,
+    title: "Online Grocery Storefront & Admin UI",
+    date: "2026",
+    category: "frontend",
+    featured: false,
+    badge: "E-Commerce Storefront",
+    metrics: "Next.js 16 • React 19 • TypeScript • Admin Panel",
+    description:
+      "Modern online grocery storefront built with Next.js 16 (App Router), React 19, TypeScript, and Motion. Includes product detail pages, slide-out cart and wishlist drawers, order tracker, reviews, customer support, user profile, and an admin panel.",
+    details: [
+      {
+        heading: "Storefront & Admin Features",
+        items: [
+          "Dynamic product pages, category filtering, slide-out cart & wishlist drawers, auth modal, and customer reviews.",
+          "Includes an order tracker, user profile page, customer support page, and an integrated Admin Panel.",
+        ],
+      },
+      {
+        heading: "Tech Stack",
+        items: [
+          "Built with Next.js 16 (App Router), React 19, TypeScript, Motion, and Lucide React.",
+        ],
+      },
+    ],
+    tags: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Motion",
+      "Admin Panel",
+      "E-Commerce",
+    ],
+  },
+  {
+    id: 16,
+    title: "Luxury Real Estate Portals — Godrej, Camellias, Aralias & Magnolias",
+    date: "Jun 2025 – Nov 2025",
+    category: "frontend",
+    featured: false,
+    badge: "Client Real Estate Sites",
+    metrics: "Next.js • React • Tailwind CSS • SEO & Lead Capture",
+    description:
+      "Responsive property showcase websites built during my time at Global IT Sources for luxury residential projects including Godrej, The Camellias, The Aralias, and The Magnolias—featuring floor-plan sections, amenities, image galleries, and lead-capture forms.",
+    details: [
+      {
+        heading: "Key Features",
+        items: [
+          "Built dedicated property landing pages for luxury projects (Godrej, The Camellias, The Aralias, and The Magnolias) with mobile-first responsive layouts.",
+          "Implemented interactive image galleries, floor-plan & pricing sections, SEO-friendly metadata, and inquiry forms for buyer leads.",
+        ],
+      },
+      {
+        heading: "Tech Stack",
+        items: [
+          "Built using React, Next.js, and Tailwind CSS.",
+        ],
+      },
+    ],
+    tags: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Responsive UI",
+      "SEO",
+      "Lead Forms",
+    ],
+  },
+  {
     id: 7,
     title: "Wanderlust — Travel & Property Booking",
     date: "Jul 2024 – Aug 2024",

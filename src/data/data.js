@@ -19,7 +19,7 @@ export const Bio = {
     "DevOps Engineer",
   ],
   description:
-    "Full Stack Developer with 1.5+ years of experience building web apps with React, Next.js, NestJS, PostgreSQL, Docker, and AWS. Currently developing MOYO, a hyper-local platform with 170+ bookable services in Noida.",
+    "Full Stack Developer with 2+ years of experience building web apps with React, Next.js, NestJS, PostgreSQL, Docker, and AWS. Currently developing MOYO, a hyper-local platform with 170+ bookable services in Noida.",
   location: "Noida, India",
   email: "deepakraj9454979020@gmail.com",
   emailHref: "mailto:deepakraj9454979020@gmail.com",
@@ -32,14 +32,14 @@ export const Bio = {
     ),
   github: "https://github.com/Deepak8081",
   resume:
-    "https://drive.google.com/file/d/1bZ3VjMwTZ8l8MmCB0xHUK_dLiaM4ujqP/view?usp=sharing",
+    "https://drive.google.com/file/d/1iRdZpaUsmviVgpqNUvfmSSbOty_w6g_1/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/deepak-1a5915256/",
   twitter: "https://twitter.com/deepak",
   insta: "https://www.instagram.com/deepak_chakaravarti",
 };
 
 export const stats = [
-  { label: "Years Experience", number: 1.5, decimals: 1, suffix: "+" },
+  { label: "Years Experience", number: 2, decimals: 0, suffix: "+" },
   { label: "Bookable Services", number: 170, decimals: 0, suffix: "+" },
   { label: "Projects Built", number: 15, decimals: 0, suffix: "+" },
   { label: "Live Projects", number: 10, decimals: 0, suffix: "+" },
@@ -270,9 +270,9 @@ export const projects = [
       {
         heading: "Backend Microservices",
         items: [
-          "Auth, Admin & CRM Service (Node.js, Express.js, Knex.js): Handles JWT login, role-based access control (RBAC), provider onboarding and KYC checks, referrals, image compression, multi-language translations, and BullMQ/Redis-backed push and email campaigns.",
-          "Bidding & Booking Service (Node.js, Express.js, Redis): Runs live service bidding and booking workflows, Redis caching and API rate limiting, AWS S3 file uploads, and OpenTelemetry monitoring.",
-          "Provider & Catalog Service (NestJS, TypeScript, Prisma): Manages 170+ service categories, provider availability, and modular APIs with Jest unit and e2e tests.",
+          "Auth, Admin & CRM Service (Node.js, Express.js, Knex.js): Handles JWT login, role-based access control (RBAC), provider onboarding and KYC checks, wallet withdrawals, referrals, image compression, multi-language translations, BullMQ/Redis-backed push and email campaigns, and automated API smoke tests.",
+          "Bidding & Booking Service (Node.js, Express.js, Redis, NATS): Runs live service bidding and booking workflows, Razorpay payment & webhook processing, financial ledger and invoice generation, Redis caching and API rate limiting, AWS S3 file uploads, and OpenTelemetry monitoring.",
+          "Provider & Catalog Service (NestJS, TypeScript, Prisma, NATS): Manages 170+ service categories, provider subscriptions, e-learning, and modular APIs with Jest unit and e2e tests.",
         ],
       },
       {
@@ -303,6 +303,8 @@ export const projects = [
       "Knex.js",
       "Redis",
       "BullMQ",
+      "NATS",
+      "Razorpay",
       "Rate Limiting",
       "Docker",
       "AWS EC2/S3",

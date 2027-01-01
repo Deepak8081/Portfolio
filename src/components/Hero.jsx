@@ -238,7 +238,7 @@ export default function Hero() {
             <p className="text-slate-300 mt-4 max-w-xl text-base leading-relaxed">
               Full Stack Developer with{" "}
               <strong className="text-white font-semibold">
-                1.5+ years of production experience
+                2+ years of production experience
               </strong>{" "}
               building web apps with React, Next.js, Node.js, NestJS, PostgreSQL,
               Docker, and AWS. Currently building MOYO, a hyper-local services

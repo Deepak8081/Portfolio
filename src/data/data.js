@@ -19,7 +19,7 @@ export const Bio = {
     "DevOps Engineer",
   ],
   description:
-    "Full Stack Developer with 2+ years of experience building web apps with React, Next.js, NestJS, PostgreSQL, Docker, and AWS. Currently developing MOYO, a hyper-local platform with 170+ bookable services in Noida.",
+    "Full Stack Developer with 2 years of experience building web apps with React, Next.js, NestJS, PostgreSQL, Docker, and AWS. Currently developing MOYO, a hyper-local platform with 170+ bookable services in Noida.",
   location: "Noida, India",
   email: "deepakraj9454979020@gmail.com",
   emailHref: "mailto:deepakraj9454979020@gmail.com",
@@ -39,7 +39,7 @@ export const Bio = {
 };
 
 export const stats = [
-  { label: "Years Experience", number: 2, decimals: 0, suffix: "+" },
+  { label: "Years Experience", number: 2, decimals: 0, suffix: "" },
   { label: "Bookable Services", number: 170, decimals: 0, suffix: "+" },
   { label: "Projects Built", number: 15, decimals: 0, suffix: "+" },
   { label: "Live Projects", number: 10, decimals: 0, suffix: "+" },
